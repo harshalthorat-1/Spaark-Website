@@ -1,0 +1,245 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { CustomCursor } from './components/CustomCursor';
+import { ScrollProgressRail } from './components/motion/ScrollProgressRail';
+import { ensureGsapPlugins, prefersReducedMotion } from './components/motion/gsapSetup';
+import { Header, type NavSectionId } from './components/Header';
+import { Hero } from './components/Hero';
+import { ServicesSection } from './components/ServicesSection';
+import { WorkSection } from './components/WorkSection';
+import { AboutSection } from './components/AboutSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
+import { ContactSection } from './components/ContactSection';
+import { ReactiveFooter } from './components/ReactiveFooter';
+import { ShowreelModal } from './components/ShowreelModal';
+import { ProjectModal } from './components/ProjectModal';
+import { SeoHead } from './components/seo/SeoHead';
+import { ServiceDetailPage } from './components/pages/ServiceDetailPage';
+import { CaseStudyPage } from './components/pages/CaseStudyPage';
+import { FaqPage } from './components/pages/FaqPage';
+import { NotFoundPage } from './components/pages/NotFoundPage';
+import { PORTFOLIO_PROJECTS, type PortfolioProject } from './data/projects';
+import {
+  REDIRECTS,
+  normalizePathname,
+  resolveRouteMeta,
+} from './seo/siteConfig';
+
+const SECTION_IDS: NavSectionId[] = ['home', 'services', 'work', 'about', 'contact'];
+
+function resolveRedirectPath(raw: string): string {
+  const normalized = normalizePathname(raw);
+  const match = REDIRECTS.find((r) => normalizePathname(r.from) === normalized);
+  return match ? normalizePathname(match.to) : normalized;
+}
+
+export function App({ initialPath }: { initialPath?: string }) {
+  const [pathname, setPathname] = useState<string>(() => {
+    if (initialPath) return resolveRedirectPath(initialPath);
+    if (typeof window !== 'undefined') return resolveRedirectPath(window.location.pathname);
+    return '/';
+  });
+
+  const [activeSection, setActiveSection] = useState<NavSectionId>('home');
+  const [showreelOpen, setShowreelOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
+  const [preselectedService, setPreselectedService] = useState<string>('');
+
+  // Sync browser URL bar if initialized from a legacy redirect route
+  useEffect(() => {
+    if (typeof window !== 'undefined' && normalizePathname(window.location.pathname) !== pathname) {
+      window.history.replaceState({}, '', pathname);
+    }
+
+    const onPopState = () => {
+      setPathname(resolveRedirectPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [pathname]);
+
+  const route = useMemo(() => resolveRouteMeta(pathname), [pathname]);
+
+  const navigatePath = useCallback(
+    (target: string) => {
+      const [rawPath, hashPart] = target.split('#');
+      const cleanPath = resolveRedirectPath(rawPath || '/');
+      const nextUrl = hashPart ? `${cleanPath}#${hashPart}` : cleanPath;
+
+      if (cleanPath !== pathname) {
+        window.history.pushState({}, '', nextUrl);
+        setPathname(cleanPath);
+      }
+
+      if (hashPart) {
+        window.setTimeout(() => {
+          const el = document.getElementById(hashPart);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, cleanPath === pathname ? 0 : 80);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [pathname]
+  );
+
+  const scrollToSection = useCallback(
+    (id: NavSectionId) => {
+      if (pathname !== '/') {
+        navigatePath(`/#${id}`);
+        setActiveSection(id);
+        return;
+      }
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setActiveSection(id);
+    },
+    [pathname, navigatePath]
+  );
+
+  // Animate Huggo-style tape seams across section borders on Home
+  useEffect(() => {
+    if (route.kind !== 'home' || prefersReducedMotion()) return;
+    const { gsap } = ensureGsapPlugins();
+    const ctx = gsap.context(() => {
+      document.querySelectorAll('.ht-join').forEach((seam) => {
+        const inner = seam.querySelector('.ht-join-in');
+        if (!inner) return;
+        gsap.fromTo(
+          inner,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: seam,
+              start: 'top 95%',
+              end: 'top 45%',
+              scrub: 0.5,
+            },
+          }
+        );
+      });
+    });
+    return () => ctx.revert();
+  }, [route.kind]);
+
+  const navActiveSection: NavSectionId =
+    route.kind === 'service'
+      ? 'services'
+      : route.kind === 'case-study'
+        ? 'work'
+        : route.kind !== 'home'
+          ? 'home'
+          : activeSection;
+
+  // Track active navigation section accurately on native scroll
+  useEffect(() => {
+    if (route.kind !== 'home') {
+      return;
+    }
+
+    const handleScroll = () => {
+      const marker = window.scrollY + window.innerHeight * 0.34;
+      let current: NavSectionId = 'home';
+
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= marker) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [route.kind]);
+
+  const handleStepProject = (delta: number) => {
+    if (!selectedProject) return;
+    const idx = PORTFOLIO_PROJECTS.findIndex((p) => p.id === selectedProject.id);
+    if (idx === -1) return;
+    const nextIdx = (idx + delta + PORTFOLIO_PROJECTS.length) % PORTFOLIO_PROJECTS.length;
+    setSelectedProject(PORTFOLIO_PROJECTS[nextIdx]);
+  };
+
+  const handleInquire = (serviceTitle: string) => {
+    setPreselectedService(serviceTitle);
+    scrollToSection('contact');
+  };
+
+  return (
+    <>
+      <SeoHead route={route} />
+      <div className="grain-overlay" aria-hidden="true" />
+      <ScrollProgressRail />
+      <CustomCursor />
+
+      <Header activeSection={navActiveSection} onNavigate={scrollToSection} />
+
+      <main id="main-content">
+        {route.kind === 'home' && (
+          <>
+            <Hero
+              onExploreWork={() => scrollToSection('work')}
+              onWatchShowreel={() => setShowreelOpen(true)}
+            />
+
+            <ServicesSection onInquireService={handleInquire} />
+
+            <div className="ht-join ht-join-masking" aria-hidden="true">
+              <i className="ht-join-in" />
+            </div>
+
+            <WorkSection onSelectProject={setSelectedProject} />
+
+            <AboutSection onContactClick={() => scrollToSection('contact')} />
+
+            <TestimonialsSection />
+
+            <div className="ht-join ht-join-duct" aria-hidden="true">
+              <i className="ht-join-in" />
+            </div>
+
+            <ContactSection
+              selectedProjectType={preselectedService}
+              onProjectTypeChange={setPreselectedService}
+            />
+          </>
+        )}
+
+        {route.kind === 'service' && route.service && (
+          <ServiceDetailPage service={route.service} onNavigatePath={navigatePath} />
+        )}
+
+        {route.kind === 'case-study' && route.caseStudy && (
+          <CaseStudyPage caseStudy={route.caseStudy} onNavigatePath={navigatePath} />
+        )}
+
+        {route.kind === 'faq' && <FaqPage onNavigatePath={navigatePath} />}
+
+        {route.kind === 'not-found' && <NotFoundPage onNavigatePath={navigatePath} />}
+      </main>
+
+      <ReactiveFooter onNavigate={scrollToSection} />
+
+      <ShowreelModal
+        open={showreelOpen}
+        onClose={() => setShowreelOpen(false)}
+        onBookCall={() => scrollToSection('contact')}
+      />
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        onPrev={() => handleStepProject(-1)}
+        onNext={() => handleStepProject(1)}
+        onStartSimilar={handleInquire}
+      />
+    </>
+  );
+}
+
+export default App;

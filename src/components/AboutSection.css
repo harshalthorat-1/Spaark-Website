@@ -1,0 +1,270 @@
+.about {
+  position: relative;
+  padding-block: var(--section-pad);
+  background-color: var(--ht-orange);
+  color: var(--ht-cocoa);
+  overflow: hidden;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+}
+
+.about__heading {
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variation-settings: 'opsz' 96;
+  text-transform: uppercase;
+  font-size: clamp(46px, 6.2vw, 94px);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  color: var(--ht-yellow);
+  text-shadow: 0.03em 0.045em 0 var(--ht-cocoa);
+}
+
+.about__desc {
+  margin: 24px 0 0;
+  font-size: clamp(17px, 1.55vw, 21px);
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ht-cocoa);
+  max-width: 530px;
+}
+
+.about__pillars {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 520px;
+}
+
+.about__pillar {
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 2.5px solid var(--ht-cocoa);
+  background-color: var(--ht-paper);
+  box-shadow: 0 4px 0 var(--ht-cocoa);
+}
+
+.about__pillar-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 85%;
+  text-transform: uppercase;
+  font-size: 14.5px;
+}
+
+.about__pillar-sub {
+  margin-top: 5px;
+  font-size: 13.5px;
+  color: var(--ht-brown);
+  line-height: 1.45;
+}
+
+.about__crew {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about__crew-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.crew-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ht-cocoa);
+  background-color: var(--ht-paper);
+  color: var(--ht-cocoa);
+  box-shadow: 0 3px 0 var(--ht-cocoa);
+  transition: transform 220ms var(--ease-bounce), background-color 200ms ease;
+}
+
+.crew-pill:hover {
+  transform: translateY(-2px);
+  background-color: var(--ht-yellow);
+}
+
+.crew-pill__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.crew-pill__handle {
+  font-family: var(--font-hand);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ht-ink);
+  line-height: 1;
+}
+
+/* Studio Team Illustration Collage on Right */
+.about__collage {
+  position: relative;
+  padding: 58px 18px 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-frame {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--ht-paper);
+  border-radius: 20px;
+  padding: 14px 14px 18px;
+  border: 2.5px solid var(--ht-cocoa);
+  box-shadow: 0 8px 0 var(--ht-cocoa), 0 28px 50px -16px rgba(59, 29, 10, 0.48);
+  transform: rotate(-1.8deg);
+  transition: transform 360ms var(--ease-bounce);
+}
+
+.team-frame:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.team-frame__img-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--ht-cocoa);
+  background-color: var(--ht-paper);
+  aspect-ratio: 1 / 1;
+}
+
+.team-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-frame__caption {
+  margin-top: 12px;
+  padding-inline: 6px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Huggo-style Yellow To-Do Sticky Note */
+.about-sticky-note {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  z-index: 4;
+  width: 224px;
+  background: linear-gradient(175deg, #fff27a, #ffe345 35%, #fbd52a);
+  color: #3a3110;
+  border: 2px solid var(--ht-cocoa);
+  border-radius: 6px;
+  padding: 14px 16px 18px;
+  font-family: var(--font-hand);
+  box-shadow: 0 6px 0 var(--ht-cocoa), 0 18px 26px -10px rgba(59, 29, 10, 0.45);
+  transform: rotate(-5deg);
+}
+
+.about-sticky-note h3 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.about-sticky-note ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.about-sticky-note li.is-done {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+/* Pink Stamp Seal */
+.about-seal {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  z-index: 4;
+  width: 112px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9bc9, var(--ht-pink) 62%);
+  color: var(--ht-paper);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 11px;
+  line-height: 1;
+  box-shadow: 0 0 0 5px var(--ht-paper), 0 12px 20px -6px rgba(59, 29, 10, 0.45);
+  transform: rotate(10deg);
+}
+
+.about-seal b {
+  font-family: var(--font-cond);
+  font-size: 2.3em;
+  font-weight: 400;
+  color: var(--ht-ink);
+}
+
+@media (max-width: 980px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .about__collage {
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__pillars {
+    grid-template-columns: 1fr;
+  }
+  .about__collage {
+    padding: 0;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .team-frame {
+    transform: none;
+  }
+  .about-sticky-note {
+    position: static;
+    width: 100%;
+    transform: none;
+  }
+  .about-seal {
+    position: static;
+    transform: none;
+  }
+}

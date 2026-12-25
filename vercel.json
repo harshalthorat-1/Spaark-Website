@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/video-editing", "destination": "/services/video-editing", "permanent": true },
+    { "source": "/motion-graphics", "destination": "/services/motion-graphics", "permanent": true },
+    { "source": "/content-design", "destination": "/services/content-design", "permanent": true },
+    { "source": "/shoot-and-production", "destination": "/services/shoot-and-production", "permanent": true },
+    { "source": "/reels", "destination": "/services/video-editing", "permanent": true },
+    { "source": "/faqs", "destination": "/faq", "permanent": true }
+  ]
+}
