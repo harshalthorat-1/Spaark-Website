@@ -1,7 +1,11 @@
 .services {
   position: relative;
-  padding-top: clamp(46px, 6vw, 84px);
-  padding-bottom: clamp(86px, 11vw, 150px);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--section-pad-top);
+  padding-bottom: clamp(86px, 10vw, 140px);
   background:
     radial-gradient(90% 60% at 50% 30%, #27b048, transparent 70%),
     radial-gradient(70% 50% at 20% 85%, #22a542, transparent 70%),

@@ -1,6 +1,7 @@
 .testimonials {
   position: relative;
-  padding-block: clamp(72px, 9vw, 128px);
+  padding-top: var(--section-pad-top);
+  padding-bottom: var(--section-pad-bottom);
   background-color: var(--ht-paper);
   color: var(--ht-cocoa);
   border-top: 2.5px solid var(--ht-cocoa);

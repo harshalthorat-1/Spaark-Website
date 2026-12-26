@@ -1,6 +1,11 @@
 .about {
   position: relative;
-  padding-block: var(--section-pad);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--section-pad-top);
+  padding-bottom: var(--section-pad-bottom);
   background-color: var(--ht-orange);
   color: var(--ht-cocoa);
   overflow: hidden;

@@ -1,27 +1,37 @@
 import React, { useEffect, useRef } from 'react';
 import { ensureGsapPlugins, prefersReducedMotion } from './gsapSetup';
 
-interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface MagneticButtonProps {
   children: React.ReactNode;
   strength?: number;
+  href?: string;
+  className?: string;
+  style?: React.CSSProperties;
+  type?: 'button' | 'submit' | 'reset';
+  onClick?: React.MouseEventHandler<HTMLElement>;
+  'data-cursor'?: string;
+  'aria-label'?: string;
+  disabled?: boolean;
 }
 
 /**
- * GSAP quickTo magnetic pull button for focal CTAs (fine pointers only,
- * automatically disabled for prefers-reduced-motion and coarse touch screens).
+ * GSAP quickTo magnetic pull CTA (renders <a href> when href is provided,
+ * otherwise <button>; fine pointers only, respects prefers-reduced-motion).
  */
 export const MagneticButton: React.FC<MagneticButtonProps> = ({
   children,
   strength = 0.26,
+  href,
   className = '',
   style,
   type = 'button',
+  onClick,
   ...rest
 }) => {
-  const btnRef = useRef<HTMLButtonElement>(null);
+  const elRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const el = btnRef.current;
+    const el = elRef.current;
     if (!el) return;
     if (prefersReducedMotion()) return;
     if (!window.matchMedia('(pointer: fine) and (hover: hover)').matches) return;
@@ -57,12 +67,28 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
     };
   }, [strength]);
 
+  if (href) {
+    return (
+      <a
+        ref={elRef as React.RefObject<HTMLAnchorElement>}
+        href={href}
+        className={className}
+        style={{ ...style, willChange: 'transform' }}
+        onClick={onClick}
+        {...rest}
+      >
+        {children}
+      </a>
+    );
+  }
+
   return (
     <button
-      ref={btnRef}
+      ref={elRef as React.RefObject<HTMLButtonElement>}
       type={type}
       className={className}
       style={{ ...style, willChange: 'transform' }}
+      onClick={onClick}
       {...rest}
     >
       {children}

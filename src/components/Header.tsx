@@ -51,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
   return (
     <>
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="container site-header__inner">
+        <div className="site-header__inner">
           <a
             href="#home"
             className="site-header__logo"
@@ -82,9 +82,11 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
 
           <div className="site-header__actions">
             <MagneticButton
+              href="#contact"
               className="btn-pill site-header__cta"
               data-cursor="TALK"
-              onClick={() => {
+              onClick={(e) => {
+                e.preventDefault();
                 setMobileOpen(false);
                 onNavigate('contact');
               }}

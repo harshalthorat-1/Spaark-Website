@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Film,
+  Pause,
   Play,
   Volume2,
   VolumeX,
@@ -30,31 +31,45 @@ type FormatFilter = 'all' | 'vertical' | 'horizontal';
 
 const CREATIVE_STATEMENTS = [
   'Drag or swipe the 9:16 reel frame.',
-  'Only the active front reel plays.',
+  'Hover any video to listen — sound stays on 1 video at a time.',
   'Vertical reels & widescreen brand films.',
   'Every cut earns its second.',
 ];
 
+interface AudioCoordinator {
+  activeAudioId: string | null;
+  blockedAudioId: string | null;
+  requestHoverAudio: (id: string, video: HTMLVideoElement | null) => Promise<void>;
+  releaseHoverAudio: (id: string, video: HTMLVideoElement | null) => void;
+  toggleAudioClick: (id: string, video: HTMLVideoElement | null) => Promise<void>;
+  muteAll: () => void;
+}
+
 /* --------------------------------------------------------------------------
-   Horizontal 16:9 Video Card (Hover Scale + Play + Unmute)
+   Horizontal 16:9 Film Row (Two-Column: Large Video Left + Details Right)
+   Zero title/description overlays inside the video itself.
    -------------------------------------------------------------------------- */
-const HorizontalVideoTile: React.FC<{
+const HorizontalFilmRow: React.FC<{
   project: PortfolioProject;
   onSelect: (project: PortfolioProject) => void;
   delayMs: number;
-}> = ({ project, onSelect, delayMs }) => {
-  const cardRef = useRef<HTMLElement>(null);
+  audio: AudioCoordinator;
+}> = ({ project, onSelect, delayMs, audio }) => {
+  const mediaRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
+  const [pinnedPlay, setPinnedPlay] = useState(false);
+
+  const isAudioOn = audio.activeAudioId === project.id;
+  const isBlocked = audio.blockedAudioId === project.id;
 
   useEffect(() => {
-    const el = cardRef.current;
+    const el = mediaRef.current;
     if (!el || prefersReducedMotion()) return;
     if (!window.matchMedia('(pointer: fine) and (hover: hover)').matches) return;
 
     const { gsap } = ensureGsapPlugins();
-    gsap.set(el, { transformPerspective: 900 });
+    gsap.set(el, { transformPerspective: 1000 });
     const rxTo = gsap.quickTo(el, 'rotateX', { duration: 0.35, ease: 'power2.out' });
     const ryTo = gsap.quickTo(el, 'rotateY', { duration: 0.35, ease: 'power2.out' });
 
@@ -62,8 +77,8 @@ const HorizontalVideoTile: React.FC<{
       const r = el.getBoundingClientRect();
       const nx = (e.clientX - r.left) / r.width - 0.5;
       const ny = (e.clientY - r.top) / r.height - 0.5;
-      rxTo(-ny * 5);
-      ryTo(nx * 5);
+      rxTo(-ny * 3.5);
+      ryTo(nx * 3.5);
     };
 
     const onLeave = () => {
@@ -79,114 +94,186 @@ const HorizontalVideoTile: React.FC<{
     };
   }, []);
 
-  const playWithHoverUnmute = async () => {
+  const handlePointerEnter = async (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
     const vid = videoRef.current;
     if (!vid) return;
-    try {
-      vid.muted = false;
-      await vid.play();
-      setIsMuted(false);
-      setIsPlaying(true);
-    } catch {
+    await audio.requestHoverAudio(project.id, vid);
+    setIsPlaying(!vid.paused);
+  };
+
+  const handlePointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
+    const vid = videoRef.current;
+    if (!vid) return;
+    audio.releaseHoverAudio(project.id, vid);
+    if (!pinnedPlay) {
+      vid.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const handleTogglePlayPause = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      setPinnedPlay(true);
       try {
-        vid.muted = true;
         await vid.play();
-        setIsMuted(true);
         setIsPlaying(true);
       } catch {
         setIsPlaying(false);
       }
+    } else {
+      setPinnedPlay(false);
+      vid.pause();
+      vid.muted = true;
+      audio.releaseHoverAudio(project.id, vid);
+      setIsPlaying(false);
     }
-  };
-
-  const pauseOnLeave = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    vid.pause();
-    vid.muted = true;
-    setIsMuted(true);
-    setIsPlaying(false);
   };
 
   const handleToggleSound = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     const vid = videoRef.current;
     if (!vid) return;
-    const nextMuted = !vid.muted;
-    vid.muted = nextMuted;
-    setIsMuted(nextMuted);
-    if (vid.paused) {
-      await vid.play().catch(() => {});
-      setIsPlaying(true);
+    await audio.toggleAudioClick(project.id, vid);
+    setIsPlaying(!vid.paused);
+  };
+
+  const openModal = () => {
+    const vid = videoRef.current;
+    if (vid) {
+      vid.pause();
+      vid.muted = true;
     }
+    setPinnedPlay(false);
+    setIsPlaying(false);
+    audio.muteAll();
+    onSelect(project);
   };
 
   return (
     <ScrollReveal delayMs={delayMs}>
-      <article
-        ref={cardRef}
-        className={`reel-card reel-card--horizontal ${isPlaying ? 'is-playing' : ''}`}
-        onMouseEnter={() => {
-          void playWithHoverUnmute();
-        }}
-        onMouseLeave={pauseOnLeave}
-      >
-        <div className="reel-card__top">
-          <span className="reel-card__badge">{project.category}</span>
-          <button
-            type="button"
-            className={`reel-card__sound-btn ${!isMuted && isPlaying ? 'is-unmuted' : ''}`}
-            aria-label={isMuted ? `Unmute ${project.title}` : `Mute ${project.title}`}
-            onClick={handleToggleSound}
-          >
-            {isMuted ? <VolumeX size={12} /> : isPlaying ? <SoundEqBars /> : <Volume2 size={12} />}
-            <span>{isMuted ? 'Muted' : 'Sound On'}</span>
-          </button>
-        </div>
-
+      <article className="horizontal-film">
+        {/* Left: Large 16:9 Rounded Video Frame (no title/desc overlays) */}
         <div
-          className="reel-card__media"
-          role="button"
-          tabIndex={0}
-          data-cursor="VIEW PROJECT"
-          aria-label={`Open ${project.title} (${project.format})`}
-          onClick={() => {
-            pauseOnLeave();
-            onSelect(project);
+          ref={mediaRef}
+          className={`horizontal-film__media-wrap ${isPlaying ? 'is-playing' : ''}`}
+          onPointerEnter={(e) => {
+            void handlePointerEnter(e);
           }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              pauseOnLeave();
-              onSelect(project);
-            }
-          }}
+          onPointerLeave={handlePointerLeave}
         >
-          <video
-            ref={videoRef}
-            className="reel-card__video"
-            src={`${project.videoSrc}#t=${project.previewTimeSec ?? 0.1}`}
-            poster={project.posterSrc}
-            muted={isMuted}
-            loop
-            playsInline
-            preload="metadata"
-          />
+          <div className="horizontal-film__controls-bar">
+            <button
+              type="button"
+              className="reel-card__play-toggle"
+              aria-label={isPlaying ? `Pause ${project.title}` : `Play ${project.title}`}
+              onClick={handleTogglePlayPause}
+            >
+              {isPlaying ? <Pause size={12} /> : <Play size={12} fill="currentColor" />}
+              <span>{isPlaying ? 'Pause' : 'Play'}</span>
+            </button>
 
-          <div className="reel-card__scrim" aria-hidden="true" />
-
-          <div className="reel-card__center-play" aria-hidden="true">
-            <Play size={22} fill="currentColor" style={{ marginLeft: '2px' }} />
+            <button
+              type="button"
+              className={`reel-card__sound-btn ${isAudioOn ? 'is-unmuted' : ''} ${
+                isBlocked ? 'is-blocked' : ''
+              }`}
+              aria-label={
+                isAudioOn
+                  ? `Mute ${project.title}`
+                  : isBlocked
+                    ? `Click to unmute ${project.title}`
+                    : `Unmute ${project.title}`
+              }
+              onClick={handleToggleSound}
+            >
+              {isAudioOn ? (
+                <>
+                  <SoundEqBars />
+                  <span>Sound On</span>
+                </>
+              ) : isBlocked ? (
+                <>
+                  <Volume2 size={12} />
+                  <span>Click to Unmute</span>
+                </>
+              ) : (
+                <>
+                  <VolumeX size={12} />
+                  <span>Muted</span>
+                </>
+              )}
+            </button>
           </div>
 
-          <div className="reel-card__bottom">
-            <div style={{ minWidth: 0 }}>
-              <h4 className="reel-card__title">{project.title}</h4>
-              <p className="reel-card__desc">{project.summary}</p>
+          <div
+            className="horizontal-film__video-hit"
+            role="button"
+            tabIndex={0}
+            data-cursor="VIEW PROJECT"
+            aria-label={`Open ${project.title} details`}
+            onClick={openModal}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openModal();
+              }
+            }}
+          >
+            <video
+              ref={videoRef}
+              className="horizontal-film__video"
+              src={`${project.videoSrc}#t=${project.previewTimeSec ?? 0.1}`}
+              poster={project.posterSrc}
+              muted={!isAudioOn}
+              loop
+              playsInline
+              preload="metadata"
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+            />
+
+            <div className="reel-card__center-play" aria-hidden="true">
+              <Play size={24} fill="currentColor" style={{ marginLeft: '2px' }} />
             </div>
-            <span className="reel-card__expand" aria-hidden="true">
-              <ArrowUpRight size={17} />
+          </div>
+        </div>
+
+        {/* Right: Separate Editorial Details Column */}
+        <div className="horizontal-film__content">
+          <div className="horizontal-film__meta">
+            <span className="horizontal-film__category">{project.category}</span>
+            <span className="mono-label" style={{ fontSize: '11px', color: 'var(--ink-soft)' }}>
+              {project.format}
             </span>
+          </div>
+
+          <h4 className="horizontal-film__title">{project.title}</h4>
+
+          <p className="horizontal-film__desc">{project.summary}</p>
+
+          <ul className="horizontal-film__deliverables" aria-label="Deliverables">
+            {project.deliverables.map((item) => (
+              <li key={item} className="horizontal-film__tag">
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <div className="horizontal-film__actions">
+            <button
+              type="button"
+              className="btn-pill btn-pill--primary"
+              data-cursor="VIEW PROJECT"
+              onClick={openModal}
+            >
+              <span>View Project</span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </button>
           </div>
         </div>
       </article>
@@ -196,17 +283,19 @@ const HorizontalVideoTile: React.FC<{
 
 /* --------------------------------------------------------------------------
    Vertical 9:16 Reels Coverflow Frame Carousel
-   (Drag or Horizontal Scroll moves reels; ONLY 1 active center reel plays)
+   (Drag/Scroll moves reels; active reel plays muted by default;
+    hover plays audio and cursor leave returns to muted playback)
    -------------------------------------------------------------------------- */
 const VerticalReelsCarousel: React.FC<{
   projects: PortfolioProject[];
   onSelectProject: (project: PortfolioProject) => void;
-}> = ({ projects, onSelectProject }) => {
+  audio: AudioCoordinator;
+}> = ({ projects, onSelectProject, audio }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [playingId, setPlayingId] = useState<string | null>(null);
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [manuallyPausedId, setManuallyPausedId] = useState<string | null>(null);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
@@ -218,10 +307,13 @@ const VerticalReelsCarousel: React.FC<{
   const total = projects.length;
 
   const stepReel = (delta: number) => {
+    const prevVid = videoRefs.current[activeProject.id];
+    audio.releaseHoverAudio(activeProject.id, prevVid);
+    setManuallyPausedId(null);
     setActiveIndex((prev) => (prev + delta + total) % total);
   };
 
-  // Enforce: ONLY the active front reel plays; all side reels stay paused & muted
+  // Enforce: ONLY the active front reel plays muted by default; side reels stay paused & muted
   useEffect(() => {
     let cancelled = false;
 
@@ -230,22 +322,24 @@ const VerticalReelsCarousel: React.FC<{
       if (!vid) return;
 
       if (idx === activeIndex) {
-        vid.muted = !soundEnabled;
+        if (manuallyPausedId === p.id) {
+          vid.pause();
+          vid.muted = true;
+          return;
+        }
+        // Only keep unmuted if this exact reel currently owns hover/click audio
+        vid.muted = audio.activeAudioId !== p.id;
         void vid
           .play()
           .then(() => {
             if (!cancelled) setPlayingId(p.id);
           })
           .catch(() => {
-            // If browser blocks unmuted autoplay prior to user interaction, play muted smoothly
             vid.muted = true;
             void vid
               .play()
               .then(() => {
-                if (!cancelled) {
-                  setSoundEnabled(false);
-                  setPlayingId(p.id);
-                }
+                if (!cancelled) setPlayingId(p.id);
               })
               .catch(() => {
                 if (!cancelled) setPlayingId(null);
@@ -260,50 +354,59 @@ const VerticalReelsCarousel: React.FC<{
     return () => {
       cancelled = true;
     };
-  }, [activeIndex, projects, soundEnabled]);
+  }, [activeIndex, projects, manuallyPausedId, audio.activeAudioId]);
 
-  // Unlock sound cleanly on hover over the active front reel once user activation exists
-  const handleCenterHover = async () => {
-    const vid = videoRefs.current[activeProject.id];
+  const handleReelPointerEnter = async (
+    e: React.PointerEvent<HTMLElement>,
+    projectId: string,
+    isCenter: boolean
+  ) => {
+    if (!isCenter || e.pointerType === 'touch') return;
+    if (manuallyPausedId === projectId) return;
+    const vid = videoRefs.current[projectId] ?? null;
+    await audio.requestHoverAudio(projectId, vid);
+    if (vid && !vid.paused) setPlayingId(projectId);
+  };
+
+  const handleReelPointerLeave = (
+    e: React.PointerEvent<HTMLElement>,
+    projectId: string
+  ) => {
+    if (e.pointerType === 'touch') return;
+    const vid = videoRefs.current[projectId] ?? null;
+    audio.releaseHoverAudio(projectId, vid);
+  };
+
+  const handleTogglePlayPause = async (
+    e: React.MouseEvent<HTMLButtonElement>,
+    projectId: string
+  ) => {
+    e.stopPropagation();
+    const vid = videoRefs.current[projectId];
     if (!vid) return;
-    const canUnmute =
-      typeof navigator !== 'undefined' &&
-      'userActivation' in navigator &&
-      (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation
-        ?.hasBeenActive;
 
-    if (!canUnmute) {
-      if (vid.paused) {
-        vid.muted = true;
-        await vid.play().catch(() => {});
-        setPlayingId(activeProject.id);
-      }
-      return;
-    }
-
-    try {
-      vid.muted = false;
-      await vid.play();
-      setSoundEnabled(true);
-      setPlayingId(activeProject.id);
-    } catch {
-      vid.muted = true;
+    if (vid.paused) {
+      setManuallyPausedId(null);
       await vid.play().catch(() => {});
-      setPlayingId(activeProject.id);
+      setPlayingId(projectId);
+    } else {
+      setManuallyPausedId(projectId);
+      vid.pause();
+      vid.muted = true;
+      audio.releaseHoverAudio(projectId, vid);
+      setPlayingId(null);
     }
   };
 
-  const handleToggleSound = async (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleToggleSound = async (
+    e: React.MouseEvent<HTMLButtonElement>,
+    projectId: string
+  ) => {
     e.stopPropagation();
-    const vid = videoRefs.current[activeProject.id];
-    if (!vid) return;
-    const nextSound = !soundEnabled;
-    vid.muted = !nextSound;
-    if (vid.paused) {
-      await vid.play().catch(() => {});
-    }
-    setSoundEnabled(nextSound);
-    setPlayingId(activeProject.id);
+    const vid = videoRefs.current[projectId] ?? null;
+    setManuallyPausedId(null);
+    await audio.toggleAudioClick(projectId, vid);
+    if (vid && !vid.paused) setPlayingId(projectId);
   };
 
   // Drag left / right handlers
@@ -346,14 +449,13 @@ const VerticalReelsCarousel: React.FC<{
     }, 60);
   };
 
-  // Native non-passive wheel listener for horizontal trackpad/mouse swipe inside the reel frame
+  // Native non-passive wheel listener for horizontal trackpad/mouse swipe
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
 
     const onNativeWheel = (e: WheelEvent) => {
-      const horizontalIntent =
-        Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+      const horizontalIntent = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
       if (!horizontalIntent) return;
 
       const amount = Math.abs(e.deltaX) > 0 ? e.deltaX : e.deltaY;
@@ -364,14 +466,15 @@ const VerticalReelsCarousel: React.FC<{
       if (now - wheelLockRef.current < 360) return;
       wheelLockRef.current = now;
 
+      setManuallyPausedId(null);
+      audio.muteAll();
       setActiveIndex((prev) => (prev + (amount > 0 ? 1 : -1) + total) % total);
     };
 
     stage.addEventListener('wheel', onNativeWheel, { passive: false });
     return () => stage.removeEventListener('wheel', onNativeWheel);
-  }, [total]);
+  }, [total, audio]);
 
-  // Compute circular relative offset (-1 left, 0 center, +1 right)
   const getRelativeOffset = (idx: number) => {
     let diff = idx - activeIndex;
     if (diff > total / 2) diff -= total;
@@ -396,7 +499,9 @@ const VerticalReelsCarousel: React.FC<{
         {projects.map((project, idx) => {
           const offset = getRelativeOffset(idx);
           const isCenter = offset === 0;
-          const isPlaying = isCenter && playingId === project.id;
+          const isPlaying = isCenter && playingId === project.id && manuallyPausedId !== project.id;
+          const isAudioOn = isCenter && audio.activeAudioId === project.id;
+          const isBlocked = isCenter && audio.blockedAudioId === project.id;
 
           const baseTranslateX = offset * 88;
           const translateY = isCenter ? 0 : 18;
@@ -420,8 +525,11 @@ const VerticalReelsCarousel: React.FC<{
                 className={`reel-card ${isCenter ? 'reel-card--center' : ''} ${
                   isPlaying ? 'is-playing' : ''
                 }`}
-                onMouseEnter={() => {
-                  if (isCenter) void handleCenterHover();
+                onPointerEnter={(e) => {
+                  void handleReelPointerEnter(e, project.id, isCenter);
+                }}
+                onPointerLeave={(e) => {
+                  handleReelPointerLeave(e, project.id);
                 }}
               >
                 <div className="reel-card__top">
@@ -430,15 +538,52 @@ const VerticalReelsCarousel: React.FC<{
                   </span>
 
                   {isCenter && (
-                    <button
-                      type="button"
-                      className={`reel-card__sound-btn ${soundEnabled ? 'is-unmuted' : ''}`}
-                      aria-label={soundEnabled ? 'Mute active reel' : 'Unmute active reel'}
-                      onClick={handleToggleSound}
-                    >
-                      {soundEnabled ? <SoundEqBars /> : <VolumeX size={12} />}
-                      <span>{soundEnabled ? 'Sound On' : 'Muted'}</span>
-                    </button>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                      <button
+                        type="button"
+                        className="reel-card__play-toggle"
+                        aria-label={isPlaying ? `Pause ${project.title}` : `Play ${project.title}`}
+                        onClick={(e) => {
+                          void handleTogglePlayPause(e, project.id);
+                        }}
+                      >
+                        {isPlaying ? <Pause size={11} /> : <Play size={11} fill="currentColor" />}
+                      </button>
+
+                      <button
+                        type="button"
+                        className={`reel-card__sound-btn ${isAudioOn ? 'is-unmuted' : ''} ${
+                          isBlocked ? 'is-blocked' : ''
+                        }`}
+                        aria-label={
+                          isAudioOn
+                            ? 'Mute active reel'
+                            : isBlocked
+                              ? 'Click to unmute active reel'
+                              : 'Unmute active reel'
+                        }
+                        onClick={(e) => {
+                          void handleToggleSound(e, project.id);
+                        }}
+                      >
+                        {isAudioOn ? (
+                          <>
+                            <SoundEqBars />
+                            <span>Sound On</span>
+                          </>
+                        ) : isBlocked ? (
+                          <>
+                            <Volume2 size={12} />
+                            <span>Click to Unmute</span>
+                          </>
+                        ) : (
+                          <>
+                            <VolumeX size={12} />
+                            <span>Muted</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   )}
                 </div>
 
@@ -455,6 +600,8 @@ const VerticalReelsCarousel: React.FC<{
                   onClick={() => {
                     if (suppressClickRef.current) return;
                     if (!isCenter) {
+                      audio.muteAll();
+                      setManuallyPausedId(null);
                       setActiveIndex(idx);
                       return;
                     }
@@ -463,13 +610,19 @@ const VerticalReelsCarousel: React.FC<{
                       vid.pause();
                       vid.muted = true;
                     }
+                    audio.muteAll();
                     onSelectProject(project);
                   }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      if (!isCenter) setActiveIndex(idx);
-                      else onSelectProject(project);
+                      if (!isCenter) {
+                        audio.muteAll();
+                        setActiveIndex(idx);
+                      } else {
+                        audio.muteAll();
+                        onSelectProject(project);
+                      }
                     }
                   }}
                 >
@@ -480,7 +633,7 @@ const VerticalReelsCarousel: React.FC<{
                     className="reel-card__video"
                     src={`${project.videoSrc}#t=${project.previewTimeSec ?? 0.1}`}
                     poster={project.posterSrc}
-                    muted={!isCenter || !soundEnabled}
+                    muted={!isAudioOn}
                     loop
                     playsInline
                     preload="metadata"
@@ -527,7 +680,11 @@ const VerticalReelsCarousel: React.FC<{
               aria-selected={idx === activeIndex}
               aria-label={`Show ${p.title}`}
               className={`reels-carousel__dot ${idx === activeIndex ? 'is-active' : ''}`}
-              onClick={() => setActiveIndex(idx)}
+              onClick={() => {
+                audio.muteAll();
+                setManuallyPausedId(null);
+                setActiveIndex(idx);
+              }}
             />
           ))}
         </div>
@@ -550,7 +707,11 @@ const VerticalReelsCarousel: React.FC<{
 };
 
 export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => {
+  const sectionRef = useRef<HTMLElement>(null);
   const [formatFilter, setFormatFilter] = useState<FormatFilter>('all');
+  const [activeAudioId, setActiveAudioId] = useState<string | null>(null);
+  const [blockedAudioId, setBlockedAudioId] = useState<string | null>(null);
+  const hoveredIdRef = useRef<string | null>(null);
 
   const verticalProjects = useMemo(
     () => PORTFOLIO_PROJECTS.filter((p) => p.orientation === 'vertical'),
@@ -561,8 +722,95 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
     []
   );
 
+  // Immediately mute every video in #work (optionally sparing a single active element)
+  const muteAllVideos = useCallback((exceptEl?: HTMLVideoElement | null) => {
+    const root = sectionRef.current;
+    if (!root) return;
+    root.querySelectorAll('video').forEach((v) => {
+      if (v !== exceptEl) {
+        v.muted = true;
+      }
+    });
+  }, []);
+
+  const audioCoordinator = useMemo<AudioCoordinator>(
+    () => ({
+      activeAudioId,
+      blockedAudioId,
+      muteAll: () => {
+        hoveredIdRef.current = null;
+        muteAllVideos(null);
+        setActiveAudioId(null);
+        setBlockedAudioId(null);
+      },
+      requestHoverAudio: async (id: string, video: HTMLVideoElement | null) => {
+        hoveredIdRef.current = id;
+        muteAllVideos(video);
+        if (!video) return;
+
+        try {
+          video.muted = false;
+          await video.play();
+          // Guard against fast cursor movement leaving before play() resolved
+          if (hoveredIdRef.current !== id) {
+            video.muted = true;
+            return;
+          }
+          setActiveAudioId(id);
+          setBlockedAudioId(null);
+        } catch {
+          // Browser autoplay policy blocked unmuted playback before user activation
+          video.muted = true;
+          await video.play().catch(() => {});
+          if (hoveredIdRef.current !== id) return;
+          setActiveAudioId(null);
+          setBlockedAudioId(id);
+        }
+      },
+      releaseHoverAudio: (id: string, video: HTMLVideoElement | null) => {
+        if (hoveredIdRef.current === id) {
+          hoveredIdRef.current = null;
+        }
+        if (video) {
+          video.muted = true;
+        }
+        setActiveAudioId((prev) => (prev === id ? null : prev));
+        setBlockedAudioId((prev) => (prev === id ? null : prev));
+      },
+      toggleAudioClick: async (id: string, video: HTMLVideoElement | null) => {
+        if (!video) return;
+        const currentlyAudible = activeAudioId === id && !video.muted;
+        if (currentlyAudible) {
+          video.muted = true;
+          setActiveAudioId(null);
+          setBlockedAudioId(null);
+          return;
+        }
+        muteAllVideos(video);
+        hoveredIdRef.current = id;
+        try {
+          video.muted = false;
+          await video.play();
+          setActiveAudioId(id);
+          setBlockedAudioId(null);
+        } catch {
+          video.muted = true;
+          setActiveAudioId(null);
+          setBlockedAudioId(id);
+        }
+      },
+    }),
+    [activeAudioId, blockedAudioId, muteAllVideos]
+  );
+
+  // Ensure changing format filter immediately stops lingering background audio
+  const handleSelectFilter = (next: FormatFilter) => {
+    audioCoordinator.muteAll();
+    setFormatFilter(next);
+  };
+
   return (
-    <section id="work" className="work" aria-labelledby="work-heading">
+    <section ref={sectionRef} id="work" className="work" aria-labelledby="work-heading">
       <div className="container">
         <div className="work__top">
           <div>
@@ -598,7 +846,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
               <TypingStatement phrases={CREATIVE_STATEMENTS} />
             </div>
             <p style={{ margin: 0, fontSize: '15.5px', color: 'var(--ink-muted)', lineHeight: 1.6 }}>
-              Drag or swipe left/right to cycle vertical 9:16 reels into focus — only the front reel plays.
+              Hover any reel or film for sound — leaving returns cleanly to muted playback so only one plays audio at a time.
             </p>
           </ScrollReveal>
         </div>
@@ -608,21 +856,21 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
           <button
             type="button"
             className={`work__filter-btn ${formatFilter === 'all' ? 'is-active' : ''}`}
-            onClick={() => setFormatFilter('all')}
+            onClick={() => handleSelectFilter('all')}
           >
             All Work ({PORTFOLIO_PROJECTS.length})
           </button>
           <button
             type="button"
             className={`work__filter-btn ${formatFilter === 'vertical' ? 'is-active' : ''}`}
-            onClick={() => setFormatFilter('vertical')}
+            onClick={() => handleSelectFilter('vertical')}
           >
             Vertical Reels ({verticalProjects.length})
           </button>
           <button
             type="button"
             className={`work__filter-btn ${formatFilter === 'horizontal' ? 'is-active' : ''}`}
-            onClick={() => setFormatFilter('horizontal')}
+            onClick={() => handleSelectFilter('horizontal')}
           >
             Horizontal Films ({horizontalProjects.length})
           </button>
@@ -638,13 +886,14 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
                 </span>
               </h3>
               <span className="mono-label" style={{ color: 'var(--ink-soft)' }}>
-                9:16 · DRAG OR SCROLL LEFT / RIGHT — 1 ACTIVE REEL PLAYS
+                9:16 · HOVER FOR SOUND · DRAG OR SCROLL LEFT / RIGHT
               </span>
             </div>
 
             <VerticalReelsCarousel
               projects={verticalProjects}
               onSelectProject={onSelectProject}
+              audio={audioCoordinator}
             />
           </div>
         )}
@@ -659,17 +908,18 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
                 </span>
               </h3>
               <span className="mono-label" style={{ color: 'var(--ink-soft)' }}>
-                16:9 · HOVER TO SCALE, PLAY &amp; UNMUTE
+                16:9 · WIDESCREEN FILMS — HOVER TO PLAY &amp; LISTEN
               </span>
             </div>
 
-            <div className="work__grid--horizontal">
+            <div className="work__list--horizontal">
               {horizontalProjects.map((project, idx) => (
-                <HorizontalVideoTile
+                <HorizontalFilmRow
                   key={project.id}
                   project={project}
                   onSelect={onSelectProject}
                   delayMs={idx * 90}
+                  audio={audioCoordinator}
                 />
               ))}
             </div>

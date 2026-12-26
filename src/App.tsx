@@ -10,7 +10,6 @@ import { AboutSection } from './components/AboutSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactSection } from './components/ContactSection';
 import { ReactiveFooter } from './components/ReactiveFooter';
-import { ShowreelModal } from './components/ShowreelModal';
 import { ProjectModal } from './components/ProjectModal';
 import { SeoHead } from './components/seo/SeoHead';
 import { ServiceDetailPage } from './components/pages/ServiceDetailPage';
@@ -32,6 +31,23 @@ function resolveRedirectPath(raw: string): string {
   return match ? normalizePathname(match.to) : normalized;
 }
 
+function scrollToSectionElement(id: NavSectionId) {
+  if (typeof window === 'undefined') return;
+  if (id === 'home') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const el = document.getElementById(id);
+  if (!el) return;
+
+  const rect = el.getBoundingClientRect();
+  const sectionTop = rect.top + window.scrollY;
+  // Align viewport right inside the section border so the previous section is never partially visible at top;
+  // section padding-top clears the fixed navbar cleanly on desktop, tablet, and mobile.
+  const targetY = Math.max(0, Math.round(sectionTop + 2));
+  window.scrollTo({ top: targetY, behavior: 'smooth' });
+}
+
 export function App({ initialPath }: { initialPath?: string }) {
   const [pathname, setPathname] = useState<string>(() => {
     if (initialPath) return resolveRedirectPath(initialPath);
@@ -40,7 +56,6 @@ export function App({ initialPath }: { initialPath?: string }) {
   });
 
   const [activeSection, setActiveSection] = useState<NavSectionId>('home');
-  const [showreelOpen, setShowreelOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [preselectedService, setPreselectedService] = useState<string>('');
 
@@ -72,9 +87,13 @@ export function App({ initialPath }: { initialPath?: string }) {
 
       if (hashPart) {
         window.setTimeout(() => {
-          const el = document.getElementById(hashPart);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, cleanPath === pathname ? 0 : 80);
+          if (SECTION_IDS.includes(hashPart as NavSectionId)) {
+            scrollToSectionElement(hashPart as NavSectionId);
+          } else {
+            const el = document.getElementById(hashPart);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, cleanPath === pathname ? 0 : 90);
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -89,9 +108,7 @@ export function App({ initialPath }: { initialPath?: string }) {
         setActiveSection(id);
         return;
       }
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToSectionElement(id);
       setActiveSection(id);
     },
     [pathname, navigatePath]
@@ -140,12 +157,16 @@ export function App({ initialPath }: { initialPath?: string }) {
     }
 
     const handleScroll = () => {
-      const marker = window.scrollY + window.innerHeight * 0.34;
+      const headerEl = document.querySelector('.site-header');
+      const headerHeight = headerEl ? Math.ceil(headerEl.getBoundingClientRect().height) : 76;
+      const marker = window.scrollY + headerHeight + Math.min(180, window.innerHeight * 0.22);
       let current: NavSectionId = 'home';
 
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= marker) {
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) {
           current = id;
         }
       }
@@ -184,7 +205,7 @@ export function App({ initialPath }: { initialPath?: string }) {
           <>
             <Hero
               onExploreWork={() => scrollToSection('work')}
-              onWatchShowreel={() => setShowreelOpen(true)}
+              onExploreServices={() => scrollToSection('services')}
             />
 
             <ServicesSection onInquireService={handleInquire} />
@@ -224,12 +245,6 @@ export function App({ initialPath }: { initialPath?: string }) {
       </main>
 
       <ReactiveFooter onNavigate={scrollToSection} />
-
-      <ShowreelModal
-        open={showreelOpen}
-        onClose={() => setShowreelOpen(false)}
-        onBookCall={() => scrollToSection('contact')}
-      />
 
       <ProjectModal
         project={selectedProject}

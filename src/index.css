@@ -55,6 +55,8 @@
   --container-max: 1320px;
   --gutter: clamp(18px, 4vw, 56px);
   --section-pad: clamp(72px, 8.5vw, 128px);
+  --section-pad-top: clamp(98px, 9vw, 134px);
+  --section-pad-bottom: clamp(72px, 8vw, 122px);
   --radius-sm: 10px;
   --radius-md: 18px;
   --radius-lg: 26px;
@@ -74,7 +76,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 86px;
+  scroll-padding-top: 0px;
   background-color: var(--ht-lime);
   color: var(--ht-ink);
   -webkit-text-size-adjust: 100%;
