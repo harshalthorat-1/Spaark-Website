@@ -5,4 +5,4 @@ Allow: /
 # Disallow non-public paths if added later (example: /admin)
 # Disallow: /admin
 
-Sitemap: https://spaark.in/sitemap.xml
+Sitemap: https://spaarkin.vercel.app/sitemap.xml

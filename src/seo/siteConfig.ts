@@ -43,7 +43,7 @@ export interface CaseStudyConfig extends PortfolioProject {
 export const SITE_URL =
   (typeof import.meta !== 'undefined' &&
     (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_SITE_URL) ||
-  'https://spaark.in';
+  'https://spaarkin.vercel.app';
 
 export const BUSINESS_INFO = {
   name: 'SPAARK',
