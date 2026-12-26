@@ -534,11 +534,12 @@ const VerticalReelsCarousel: React.FC<{
               >
                 <div className="reel-card__top">
                   <span className="reel-card__badge">
-                    {isCenter ? `ACTIVE · ${project.category}` : project.category}
+                    {isCenter && <span className="reel-card__active-prefix">ACTIVE · </span>}
+                    {project.category}
                   </span>
 
                   {isCenter && (
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <div className="reel-card__top-controls">
                       <button
                         type="button"
                         className="reel-card__play-toggle"
@@ -569,12 +570,12 @@ const VerticalReelsCarousel: React.FC<{
                         {isAudioOn ? (
                           <>
                             <SoundEqBars />
-                            <span>Sound On</span>
+                            <span>Sound</span>
                           </>
                         ) : isBlocked ? (
                           <>
                             <Volume2 size={12} />
-                            <span>Click to Unmute</span>
+                            <span>Unmute</span>
                           </>
                         ) : (
                           <>
