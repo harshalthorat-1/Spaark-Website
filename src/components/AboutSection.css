@@ -6,7 +6,7 @@
   justify-content: center;
   padding-top: var(--section-pad-top);
   padding-bottom: var(--section-pad-bottom);
-  background-color: var(--ht-stone);
+  background-color: var(--ht-orange);
   color: var(--ht-cocoa);
   overflow: hidden;
 }
@@ -28,8 +28,8 @@
   font-size: clamp(34px, min(5.6vw, 7.4svh), 88px);
   line-height: 0.86;
   letter-spacing: -0.02em;
-  color: var(--ht-ink);
-  text-shadow: 0.03em 0.045em 0 rgba(13, 79, 32, 0.18);
+  color: var(--ht-yellow);
+  text-shadow: 0.03em 0.045em 0 var(--ht-cocoa);
 }
 
 .about__desc {
@@ -53,7 +53,7 @@
   padding: 16px 18px;
   border-radius: 16px;
   border: 2.5px solid var(--ht-cocoa);
-  background-color: var(--ht-card);
+  background-color: var(--ht-paper);
   box-shadow: 0 4px 0 var(--ht-cocoa);
 }
 
@@ -92,7 +92,7 @@
   padding: 8px 14px;
   border-radius: 999px;
   border: 2px solid var(--ht-cocoa);
-  background-color: var(--ht-card);
+  background-color: var(--ht-paper);
   color: var(--ht-cocoa);
   box-shadow: 0 3px 0 var(--ht-cocoa);
   transition: transform 220ms var(--ease-bounce), background-color 200ms ease;

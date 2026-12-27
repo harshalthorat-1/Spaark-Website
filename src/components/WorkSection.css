@@ -3,7 +3,7 @@
   min-height: 100svh;
   padding-top: var(--section-pad-top);
   padding-bottom: var(--section-pad-bottom);
-  background-color: var(--ht-paper);
+  background-color: var(--ht-blush);
   color: var(--ht-cocoa);
   border-top: 2.5px solid var(--ht-cocoa);
   border-bottom: 2.5px solid var(--ht-cocoa);
@@ -70,7 +70,7 @@
   padding: 7px 15px;
   border-radius: 999px;
   border: 2px solid var(--ht-cocoa);
-  background: var(--ht-card);
+  background: var(--ht-paper);
   color: var(--ht-cocoa);
   font-family: var(--font-display);
   font-weight: 800;

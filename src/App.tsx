@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgressRail } from './components/motion/ScrollProgressRail';
-import type { NavSectionId } from './components/Header';
-import { ShowcaseIntro } from './components/ShowcaseIntro';
-import { WorkShowcase } from './components/WorkShowcase';
-import { TestimonialsShowcase } from './components/TestimonialsShowcase';
-import { ProcessScrubber } from './components/ProcessScrubber';
-import { StudioIdeasSection } from './components/StudioIdeasSection';
-import { CrewExperienceSection } from './components/CrewExperienceSection';
+import { ensureGsapPlugins, prefersReducedMotion } from './components/motion/gsapSetup';
+import { Header, type NavSectionId } from './components/Header';
+import { Hero } from './components/Hero';
+import { ServicesSection } from './components/ServicesSection';
+import { WorkSection } from './components/WorkSection';
 import { HomeFaqSection } from './components/HomeFaqSection';
-import { InquiryWizard } from './components/InquiryWizard';
-import { BottomDock } from './components/BottomDock';
-import { ClosingRevealFooter } from './components/ClosingRevealFooter';
+import { HowWeWorkSection } from './components/HowWeWorkSection';
+import { AboutSection } from './components/AboutSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
+import { ContactSection } from './components/ContactSection';
+import { ReactiveFooter } from './components/ReactiveFooter';
 import { ProjectModal } from './components/ProjectModal';
 import { SeoHead } from './components/seo/SeoHead';
 import { ServiceDetailPage } from './components/pages/ServiceDetailPage';
@@ -21,9 +22,12 @@ import { FaqPage } from './components/pages/FaqPage';
 import { NotFoundPage } from './components/pages/NotFoundPage';
 import { useCmsData } from './cms/cmsStore';
 import type { PortfolioProject } from './data/projects';
-import { normalizePathname, resolveRouteMeta } from './seo/siteConfig';
+import {
+  normalizePathname,
+  resolveRouteMeta,
+} from './seo/siteConfig';
 
-const SECTION_IDS: NavSectionId[] = ['home', 'about', 'work', 'process', 'services', 'contact'];
+const SECTION_IDS: NavSectionId[] = ['home', 'services', 'work', 'about', 'contact'];
 
 function resolveRedirectPath(raw: string, redirects: { from: string; to: string }[]): string {
   const normalized = normalizePathname(raw);
@@ -39,8 +43,12 @@ function scrollToSectionElement(id: NavSectionId) {
   }
   const el = document.getElementById(id);
   if (!el) return;
+
   const rect = el.getBoundingClientRect();
-  const targetY = Math.max(0, Math.round(rect.top + window.scrollY - 24));
+  const sectionTop = rect.top + window.scrollY;
+  // Align viewport right inside the section border so the previous section is never partially visible at top;
+  // section padding-top clears the fixed navbar cleanly on desktop, tablet, and mobile.
+  const targetY = Math.max(0, Math.round(sectionTop + 2));
   window.scrollTo({ top: targetY, behavior: 'smooth' });
 }
 
@@ -57,6 +65,7 @@ export function App({ initialPath }: { initialPath?: string }) {
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [preselectedService, setPreselectedService] = useState<string>('');
 
+  // Sync browser URL bar if initialized from a legacy redirect route
   useEffect(() => {
     if (typeof window !== 'undefined' && normalizePathname(window.location.pathname) !== pathname) {
       window.history.replaceState({}, '', pathname);
@@ -111,6 +120,33 @@ export function App({ initialPath }: { initialPath?: string }) {
     [pathname, navigatePath]
   );
 
+  // Animate Huggo-style tape seams across section borders on Home
+  useEffect(() => {
+    if (route.kind !== 'home' || prefersReducedMotion()) return;
+    const { gsap } = ensureGsapPlugins();
+    const ctx = gsap.context(() => {
+      document.querySelectorAll('.ht-join').forEach((seam) => {
+        const inner = seam.querySelector('.ht-join-in');
+        if (!inner) return;
+        gsap.fromTo(
+          inner,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: seam,
+              start: 'top 95%',
+              end: 'top 45%',
+              scrub: 0.5,
+            },
+          }
+        );
+      });
+    });
+    return () => ctx.revert();
+  }, [route.kind]);
+
   const navActiveSection: NavSectionId =
     route.kind === 'service'
       ? 'services'
@@ -120,11 +156,16 @@ export function App({ initialPath }: { initialPath?: string }) {
           ? 'home'
           : activeSection;
 
+  // Track active navigation section accurately on native scroll
   useEffect(() => {
-    if (route.kind !== 'home') return;
+    if (route.kind !== 'home') {
+      return;
+    }
 
     const handleScroll = () => {
-      const marker = window.scrollY + Math.min(220, window.innerHeight * 0.28);
+      const headerEl = document.querySelector('.site-header');
+      const headerHeight = headerEl ? Math.ceil(headerEl.getBoundingClientRect().height) : 76;
+      const marker = window.scrollY + headerHeight + Math.min(180, window.innerHeight * 0.22);
       let current: NavSectionId = 'home';
 
       for (const id of SECTION_IDS) {
@@ -161,27 +202,25 @@ export function App({ initialPath }: { initialPath?: string }) {
       <SeoHead route={route} />
       <div className="grain-overlay" aria-hidden="true" />
       <ScrollProgressRail />
+      <CustomCursor />
+
+      <Header activeSection={navActiveSection} onNavigate={scrollToSection} />
 
       <main id="main-content">
         {route.kind === 'home' && (
           <>
-            <ShowcaseIntro
-              onStartProject={() => scrollToSection('contact')}
+            <Hero
               onExploreWork={() => scrollToSection('work')}
+              onExploreServices={() => scrollToSection('services')}
             />
 
-            <WorkShowcase onSelectProject={setSelectedProject} />
+            <ServicesSection onInquireService={handleInquire} />
 
-            <TestimonialsShowcase />
+            <div className="ht-join ht-join-masking" aria-hidden="true">
+              <i className="ht-join-in" />
+            </div>
 
-            <ProcessScrubber />
-
-            <StudioIdeasSection
-              services={cms.services}
-              onOpenServicePath={(path) => navigatePath(path)}
-            />
-
-            <CrewExperienceSection teamPhotoAlt={cms.mediaAlts.teamPhotoAlt} />
+            <WorkSection onSelectProject={setSelectedProject} />
 
             <HomeFaqSection
               faqs={cms.generalFaqs}
@@ -189,7 +228,20 @@ export function App({ initialPath }: { initialPath?: string }) {
               onOpenFullFaq={() => navigatePath('/faq')}
             />
 
-            <InquiryWizard
+            <HowWeWorkSection onContactClick={() => scrollToSection('contact')} />
+
+            <AboutSection
+              teamPhotoAlt={cms.mediaAlts.teamPhotoAlt}
+              onContactClick={() => scrollToSection('contact')}
+            />
+
+            <TestimonialsSection />
+
+            <div className="ht-join ht-join-duct" aria-hidden="true">
+              <i className="ht-join-in" />
+            </div>
+
+            <ContactSection
               selectedProjectType={preselectedService}
               onProjectTypeChange={setPreselectedService}
             />
@@ -232,15 +284,10 @@ export function App({ initialPath }: { initialPath?: string }) {
         {route.kind === 'not-found' && <NotFoundPage onNavigatePath={navigatePath} />}
       </main>
 
-      <ClosingRevealFooter
-        onNavigateSection={scrollToSection}
+      <ReactiveFooter
+        onNavigate={scrollToSection}
         onNavigatePath={navigatePath}
-      />
-
-      <BottomDock
-        activeSection={navActiveSection}
-        onNavigateSection={scrollToSection}
-        onOpenBlog={() => navigatePath('/blog')}
+        mediaAlts={cms.mediaAlts}
       />
 
       <ProjectModal

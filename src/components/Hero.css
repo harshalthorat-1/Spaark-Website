@@ -57,22 +57,10 @@
   justify-content: space-between;
   padding-top: clamp(78px, 9svh, 112px);
   padding-bottom: clamp(114px, 15.5svh, 188px);
-  background: radial-gradient(120% 85% at 50% 35%, #F6F6F4, #EFEFED 56%, #E4E4DF);
+  background: radial-gradient(120% 85% at 50% 38%, var(--ht-lime2), var(--ht-lime) 52%, #b6e11a);
   color: var(--ht-ink);
   overflow: hidden;
   user-select: none;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.11;
-  mix-blend-mode: multiply;
-  background-image: var(--ht-noise);
-  background-size: 190px 190px;
 }
 
 .hero__hill {
@@ -217,7 +205,7 @@
 
 /* Solid cream fill with multi-directional outer shadow (avoids variable-font internal stroke overlaps) */
 .hero__line--cream {
-  color: var(--ht-card);
+  color: var(--ht-paper);
   letter-spacing: 0.005em;
   -webkit-text-stroke: 0;
   text-shadow:
@@ -236,7 +224,7 @@
   margin-top: 0.1em;
   padding: 0.08em 0.3em 0.1em;
   border-radius: clamp(12px, 1.3vw, 20px);
-  background-color: var(--ht-lime);
+  background-color: var(--ht-paper);
   color: var(--ht-ink);
   border: 2.5px solid var(--ht-ink);
   box-shadow: 5px 6px 0 var(--ht-ink);
@@ -369,7 +357,7 @@
   padding: 8px 12px;
   border-radius: var(--radius-pill);
   border: 2px solid var(--ht-ink);
-  background-color: var(--ht-card);
+  background-color: var(--ht-paper);
   color: var(--ht-ink);
   font-family: var(--font-sans);
   font-weight: 700;
