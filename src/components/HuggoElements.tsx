@@ -403,8 +403,8 @@ export const WavyRibbonBanner: React.FC = () => {
       style={{
         position: 'relative',
         zIndex: 6,
-        height: 'clamp(140px, 16vw, 220px)',
-        marginTop: 'calc(clamp(140px, 16vw, 220px) * -0.45)',
+        height: 'clamp(112px, min(14vw, 18.5svh), 204px)',
+        marginTop: 'calc(clamp(112px, min(14vw, 18.5svh), 204px) * -0.45)',
         pointerEvents: 'none',
         overflow: 'hidden',
       }}

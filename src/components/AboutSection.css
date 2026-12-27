@@ -14,18 +14,18 @@
 .about__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(40px, 6vw, 88px);
+  gap: clamp(28px, 4.5vw, 80px);
   align-items: center;
 }
 
 .about__heading {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   font-family: var(--font-display);
   font-weight: 800;
   font-stretch: 75%;
   font-variation-settings: 'opsz' 96;
   text-transform: uppercase;
-  font-size: clamp(46px, 6.2vw, 94px);
+  font-size: clamp(34px, min(5.6vw, 7.4svh), 88px);
   line-height: 0.86;
   letter-spacing: -0.02em;
   color: var(--ht-yellow);
@@ -33,19 +33,19 @@
 }
 
 .about__desc {
-  margin: 24px 0 0;
-  font-size: clamp(17px, 1.55vw, 21px);
-  line-height: 1.5;
+  margin: clamp(14px, 2svh, 24px) 0 0;
+  font-size: clamp(15px, min(1.4vw, 2.2svh), 20px);
+  line-height: 1.48;
   font-weight: 600;
   color: var(--ht-cocoa);
   max-width: 530px;
 }
 
 .about__pillars {
-  margin-top: 26px;
+  margin-top: clamp(16px, 2.2svh, 26px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
   max-width: 520px;
 }
 
@@ -121,7 +121,7 @@
 /* Studio Team Illustration Collage on Right */
 .about__collage {
   position: relative;
-  padding: 58px 18px 86px;
+  padding: clamp(26px, 4svh, 52px) 16px clamp(44px, 6svh, 80px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -132,7 +132,7 @@
   z-index: 2;
   margin: 0;
   width: 100%;
-  max-width: 420px;
+  max-width: clamp(280px, 42svh, 410px);
   background-color: var(--ht-paper);
   border-radius: 20px;
   padding: 14px 14px 18px;

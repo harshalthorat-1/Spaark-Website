@@ -5,7 +5,7 @@
   flex-direction: column;
   justify-content: center;
   padding-top: var(--section-pad-top);
-  padding-bottom: clamp(86px, 10vw, 140px);
+  padding-bottom: clamp(64px, 8.5svh, 120px);
   background:
     radial-gradient(90% 60% at 50% 30%, #27b048, transparent 70%),
     radial-gradient(70% 50% at 20% 85%, #22a542, transparent 70%),
@@ -18,19 +18,19 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   flex-wrap: wrap;
-  margin-bottom: clamp(32px, 4.5vw, 56px);
+  margin-bottom: clamp(18px, 3svh, 46px);
 }
 
 .services__heading {
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   font-family: var(--font-display);
   font-weight: 800;
   font-stretch: 75%;
   font-variation-settings: 'opsz' 96;
   text-transform: uppercase;
-  font-size: clamp(44px, 6.4vw, 96px);
+  font-size: clamp(34px, min(5.8vw, 7.6svh), 90px);
   line-height: 0.88;
   letter-spacing: -0.02em;
   color: var(--ht-lime);
@@ -65,7 +65,7 @@
 .services__list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: clamp(10px, 1.4svh, 16px);
 }
 
 .service-card {
@@ -76,7 +76,7 @@
   background-color: var(--ht-paper);
   color: var(--ht-cocoa);
   border-radius: 16px;
-  padding: clamp(18px, 2.2vw, 26px);
+  padding: clamp(12px, 1.7svh, 24px) clamp(16px, 2vw, 24px);
   cursor: pointer;
   display: grid;
   grid-template-columns: 60px minmax(0, 1fr) auto;
@@ -163,7 +163,7 @@
 .screen-board {
   position: relative;
   border-radius: 18px;
-  padding: clamp(22px, 3vw, 32px);
+  padding: clamp(18px, 2.4svh, 30px);
   border: 2.5px solid var(--ht-cocoa);
   background: linear-gradient(165deg, #fffdf4, var(--ht-paper) 55%, #fff3d6);
   color: var(--ht-cocoa);
@@ -200,8 +200,8 @@
 }
 
 .screen-board__mockup {
-  margin-block: 20px;
-  min-height: 250px;
+  margin-block: clamp(12px, 1.8svh, 20px);
+  min-height: clamp(190px, 28svh, 250px);
   border-radius: 16px;
   border: 2px dashed rgba(59, 29, 10, 0.25);
   background-color: #fff6df;

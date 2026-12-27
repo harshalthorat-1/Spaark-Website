@@ -51,12 +51,12 @@
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: min(100svh, 940px);
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: clamp(92px, 10.5vh, 124px);
-  padding-bottom: clamp(148px, 16.5vw, 220px);
+  padding-top: clamp(78px, 9svh, 112px);
+  padding-bottom: clamp(114px, 15.5svh, 188px);
   background: radial-gradient(120% 85% at 50% 38%, var(--ht-lime2), var(--ht-lime) 52%, #b6e11a);
   color: var(--ht-ink);
   overflow: hidden;
@@ -184,7 +184,7 @@
   font-stretch: 75%;
   font-variation-settings: 'opsz' 96;
   text-transform: uppercase;
-  font-size: clamp(50px, 8.2vw, 132px);
+  font-size: clamp(44px, min(7.8vw, 12.2svh), 130px);
   line-height: 0.88;
   letter-spacing: -0.025em;
   color: var(--ht-ink);
@@ -315,7 +315,7 @@
 /* Vertical Divider */
 .hero__divider {
   width: 1.5px;
-  height: clamp(220px, 34vh, 360px);
+  height: clamp(180px, 32svh, 340px);
   background-color: rgba(13, 79, 32, 0.36);
   align-self: center;
 }
@@ -410,11 +410,11 @@
   position: absolute;
   z-index: 4;
   left: clamp(16px, 3vw, 48px);
-  bottom: clamp(106px, 12vw, 154px);
+  bottom: clamp(84px, 12.5svh, 146px);
   display: grid;
   place-items: center;
   align-content: center;
-  width: clamp(82px, 7.6vw, 112px);
+  width: clamp(74px, min(7.2vw, 10.5svh), 110px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--ht-pink);
@@ -424,7 +424,7 @@
   font-weight: 800;
   font-stretch: 80%;
   text-transform: uppercase;
-  font-size: clamp(10px, 0.95vw, 13.5px);
+  font-size: clamp(9.5px, min(0.95vw, 1.45svh), 13.5px);
   line-height: 1.06;
   padding: 10px;
   rotate: -12deg;
@@ -442,7 +442,7 @@
   position: absolute;
   z-index: 4;
   right: clamp(16px, 3.2vw, 48px);
-  bottom: clamp(72px, 8.2vw, 102px);
+  bottom: clamp(58px, 8.6svh, 96px);
   color: var(--ht-paper);
   font-family: var(--font-display);
   font-weight: 800;

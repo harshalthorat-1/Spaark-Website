@@ -54,9 +54,9 @@
   /* Spacing & Layout */
   --container-max: 1320px;
   --gutter: clamp(18px, 4vw, 56px);
-  --section-pad: clamp(72px, 8.5vw, 128px);
-  --section-pad-top: clamp(98px, 9vw, 134px);
-  --section-pad-bottom: clamp(72px, 8vw, 122px);
+  --section-pad: clamp(56px, 7.5svh, 118px);
+  --section-pad-top: clamp(78px, 9.2svh, 112px);
+  --section-pad-bottom: clamp(48px, 7svh, 96px);
   --radius-sm: 10px;
   --radius-md: 18px;
   --radius-lg: 26px;
@@ -80,6 +80,7 @@ html {
   background-color: var(--ht-lime);
   color: var(--ht-ink);
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -105,6 +106,10 @@ body {
   opacity: 0.055;
   mix-blend-mode: multiply;
   background-image: var(--ht-noise);
+}
+
+main {
+  overflow-x: clip;
 }
 
 img,

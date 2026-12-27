@@ -20,21 +20,21 @@
 }
 
 .contact-section__heading {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   font-family: var(--font-display);
   font-weight: 800;
   font-stretch: 75%;
   font-variation-settings: 'opsz' 96;
   text-transform: uppercase;
-  font-size: clamp(44px, 6vw, 88px);
+  font-size: clamp(34px, min(5.4vw, 7.2svh), 84px);
   line-height: 0.88;
   letter-spacing: -0.02em;
   color: var(--ht-cocoa);
 }
 
 .contact-section__lead {
-  margin: 20px 0 0;
-  font-size: clamp(17px, 1.5vw, 20px);
+  margin: clamp(14px, 2svh, 20px) 0 0;
+  font-size: clamp(15.5px, min(1.4vw, 2.1svh), 19.5px);
   line-height: 1.5;
   font-weight: 600;
   color: var(--ht-brown);
@@ -82,7 +82,7 @@
   background-color: var(--ht-paper);
   color: var(--ht-cocoa);
   border-radius: 22px;
-  padding: clamp(22px, 3.2vw, 38px);
+  padding: clamp(18px, 2.6svh, 36px);
   border: 2.5px solid var(--ht-cocoa);
   box-shadow: 0 8px 0 var(--ht-cocoa), 0 28px 50px -18px rgba(59, 29, 10, 0.35);
 }
@@ -90,7 +90,7 @@
 .contact-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: clamp(12px, 1.6svh, 18px);
 }
 
 .contact-field {
@@ -116,7 +116,7 @@
 .contact-field__select,
 .contact-field__textarea {
   width: 100%;
-  padding: 13px 15px;
+  padding: clamp(10px, 1.3svh, 13px) 14px;
   border-radius: 14px;
   border: 2px solid var(--ht-cocoa);
   background-color: #fffdf4;
