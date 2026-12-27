@@ -2,10 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import type { NavSectionId } from './Header';
+import type { MediaAltConfig } from '../cms/cmsTypes';
 import './ReactiveFooter.css';
 
 interface ReactiveFooterProps {
   onNavigate: (id: NavSectionId) => void;
+  onNavigatePath?: (path: string) => void;
+  mediaAlts?: MediaAltConfig;
 }
 
 interface TokenBody {
@@ -149,7 +152,16 @@ function drawToken(ctx: CanvasRenderingContext2D, token: TokenBody) {
   ctx.restore();
 }
 
-export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({ onNavigate }) => {
+export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({
+  onNavigate,
+  onNavigatePath,
+  mediaAlts,
+}) => {
+  const handleSubpageLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (!onNavigatePath) return;
+    e.preventDefault();
+    onNavigatePath(path);
+  };
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [activeSocialHint, setActiveSocialHint] = useState<string>('');
@@ -456,9 +468,16 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({ onNavigate }) =>
                     >
                       <img
                         src={social.icon}
-                        alt=""
+                        alt={
+                          social.id === 'discord'
+                            ? mediaAlts?.discordIconAlt ?? ''
+                            : social.id === 'instagram'
+                              ? mediaAlts?.instagramIconAlt ?? ''
+                              : mediaAlts?.linkedinIconAlt ?? ''
+                        }
+                        loading="lazy"
+                        decoding="async"
                         className="social-3d-btn__icon"
-                        aria-hidden="true"
                       />
                       <span>{social.name}</span>
                     </a>
@@ -474,9 +493,16 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({ onNavigate }) =>
                     >
                       <img
                         src={social.icon}
-                        alt=""
+                        alt={
+                          social.id === 'discord'
+                            ? mediaAlts?.discordIconAlt ?? ''
+                            : social.id === 'instagram'
+                              ? mediaAlts?.instagramIconAlt ?? ''
+                              : mediaAlts?.linkedinIconAlt ?? ''
+                        }
+                        loading="lazy"
+                        decoding="async"
                         className="social-3d-btn__icon"
-                        aria-hidden="true"
                       />
                       <span>{social.name}</span>
                     </button>
@@ -514,6 +540,46 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({ onNavigate }) =>
                   </li>
                 ))}
               </ul>
+
+              <div
+                style={{
+                  marginTop: '14px',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '10px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                }}
+              >
+                <a
+                  href="/services/video-editing"
+                  onClick={(e) => handleSubpageLink(e, '/services/video-editing')}
+                  style={{ textDecoration: 'underline' }}
+                >
+                  Services
+                </a>
+                <a
+                  href="/blog"
+                  onClick={(e) => handleSubpageLink(e, '/blog')}
+                  style={{ textDecoration: 'underline' }}
+                >
+                  Blog
+                </a>
+                <a
+                  href="/faq"
+                  onClick={(e) => handleSubpageLink(e, '/faq')}
+                  style={{ textDecoration: 'underline' }}
+                >
+                  FAQ
+                </a>
+                <a
+                  href="/studio-cms"
+                  onClick={(e) => handleSubpageLink(e, '/studio-cms')}
+                  style={{ textDecoration: 'underline', opacity: 0.78 }}
+                >
+                  CMS
+                </a>
+              </div>
             </div>
 
             <p className="reactive-footer__legal">

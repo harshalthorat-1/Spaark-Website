@@ -9,6 +9,7 @@ interface ProjectModalProps {
   onPrev: () => void;
   onNext: () => void;
   onStartSimilar: (category: string) => void;
+  onOpenCaseStudy?: (path: string) => void;
 }
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({
@@ -17,6 +18,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   onPrev,
   onNext,
   onStartSimilar,
+  onOpenCaseStudy,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -217,6 +219,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               <span>Create Something Similar</span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </button>
+            {onOpenCaseStudy && (
+              <a
+                href={project.path}
+                className="btn-pill btn-pill--ghost"
+                style={{ width: '100%', padding: '10px 18px', fontSize: '13px' }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenCaseStudy(project.path);
+                }}
+              >
+                <span>Read Case Study</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
 

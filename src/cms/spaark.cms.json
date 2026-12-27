@@ -1,0 +1,600 @@
+{
+  "site": {
+    "brandName": "SPAARK",
+    "legalName": "SPAARK Creative & Motion Studio",
+    "tagline": "Independent Creative, Video Editing & Motion Studio",
+    "defaultSiteUrl": "https://spaarkin.vercel.app",
+    "description": "Independent creative agency based in Pune, Maharashtra specializing in video editing, motion graphics, content design, and creative shoot production.",
+    "city": "Pune",
+    "region": "Maharashtra",
+    "country": "India",
+    "areaServed": ["Pune", "Maharashtra", "India", "Worldwide"],
+    "email": "sparkagency.in@gmail.com",
+    "whatsapp": "+91 8767505476",
+    "whatsappUrl": "https://wa.me/918767505476",
+    "instagramHandle": "@spaark.agcy",
+    "instagramUrl": "https://www.instagram.com/spaark.agcy/",
+    "discordUrl": "https://discord.gg/bXrQeCGx4",
+    "ogImagePath": "/images/spaark-team.png",
+    "ogImageAlt": "Illustration of the three-person SPAARK creative studio crew in Pune"
+  },
+  "pages": {
+    "home": {
+      "metaTitle": "SPAARK — Pune Creative, Video Editing & Motion Studio",
+      "metaDescription": "SPAARK is an independent creative agency based in Pune, Maharashtra specializing in video editing, motion graphics, content design, and creative shoot production.",
+      "canonicalPath": "/",
+      "robots": "index, follow"
+    },
+    "blogIndex": {
+      "metaTitle": "Journal & Production Guides — Video Editing & Motion | SPAARK",
+      "metaDescription": "Actionable guides on high-retention Reels editing, 2D SaaS motion graphics, and commercial video production workflows from SPAARK Studio in Pune.",
+      "canonicalPath": "/blog",
+      "robots": "index, follow"
+    },
+    "faq": {
+      "metaTitle": "Frequently Asked Questions — Video Editing & Motion | SPAARK Pune",
+      "metaDescription": "Answers about SPAARK's video editing, 2D motion graphics, content design, Pune shoot production, turnaround, and project booking.",
+      "canonicalPath": "/faq",
+      "robots": "index, follow"
+    }
+  },
+  "robots": {
+    "allow": ["/"],
+    "disallow": ["/studio-cms"],
+    "includeSitemap": true,
+    "extraNotes": "Configurable crawler rules for SPAARK Creative & Motion Studio"
+  },
+  "mediaAlts": {
+    "teamPhotoAlt": "Cartoon illustration of the three-member SPAARK creative team taking a selfie",
+    "discordIconAlt": "SPAARK Discord community icon",
+    "instagramIconAlt": "SPAARK Instagram profile icon",
+    "linkedinIconAlt": "SPAARK LinkedIn icon"
+  },
+  "crew": [
+    {
+      "name": "Harshal",
+      "role": "Creative & Video Editing",
+      "bio": "Leads narrative pacing, short-form retention editing, and client creative direction at SPAARK in Pune.",
+      "instagram": "https://www.instagram.com/harshalt_11/"
+    },
+    {
+      "name": "Shubham",
+      "role": "Motion & Visual Storytelling",
+      "bio": "Crafts 2D animation systems, kinetic typography, and product UI explainer visuals.",
+      "instagram": "https://www.instagram.com/_shubham_3738/"
+    },
+    {
+      "name": "Tejas",
+      "role": "Production & Direction",
+      "bio": "Directs studio lighting, on-set framing, commercial shoots, and finishing workflows.",
+      "instagram": "https://www.instagram.com/k_tejas_dabhade/"
+    }
+  ],
+  "services": [
+    {
+      "id": "editing",
+      "slug": "video-editing",
+      "path": "/services/video-editing",
+      "title": "Video Editing",
+      "tagline": "Short-form reels, long-form videos, ads, brand films and storytelling.",
+      "metaTitle": "Video Editing Services in Pune — Reels, YouTube & Brand Films | SPAARK",
+      "metaDescription": "SPAARK edits high-retention Instagram Reels, YouTube videos, commercial ads, and brand films from Pune, Maharashtra. Pacing, hooks, captions, and sound design built to move people.",
+      "canonicalPath": "/services/video-editing",
+      "robots": "index, follow",
+      "heroSummary": "From punchy 9:16 Instagram Reels to documentary-style YouTube episodes and brand films, we cut footage around human attention and rhythm.",
+      "detailedOverview": [
+        "Every frame we keep earns its second. Our editing workflow focuses on immediate opening hooks, clean visual breathing room, intentional pacing shifts, and layered sound design that makes viewers finish watching.",
+        "Whether you are a creator scaling weekly YouTube uploads, an educational platform like TechSummit Trainers or Beep Career, or a consumer brand launching ads, we adapt seamlessly to your voice and audience."
+      ],
+      "deliverables": [
+        "9:16 Instagram Reels & YouTube Shorts",
+        "16:9 Long-Form YouTube & Podcast Edits",
+        "Commercial & Product Ad Cuts",
+        "Sound Design, Mixing & Subtitling"
+      ],
+      "process": [
+        {
+          "step": "01 · Hook & Story Spine",
+          "detail": "We audit raw footage and lock the strongest opening 3 seconds and narrative arc."
+        },
+        {
+          "step": "02 · Rhythmic Cut & Sound",
+          "detail": "Precision frame cuts, B-roll layering, whooshes, risers, and clean dialogue leveling."
+        },
+        {
+          "step": "03 · Color, Captions & Export",
+          "detail": "Consistent brand color grading, readable kinetic captions, and platform-ready masters."
+        }
+      ],
+      "pricingGuide": {
+        "model": "Per-Edit Sprint or Monthly Content Retainer",
+        "turnaround": "48–72 hours for Reels; 4–6 days for long-form & brand films",
+        "startingNote": "Scoped around footage volume, motion complexity, and monthly delivery cadence. Contact us on WhatsApp or email for a custom quote matched to your brief.",
+        "includes": [
+          "1–2 structured revision rounds included",
+          "Aspect-ratio adaptations (9:16, 16:9, 4:5)",
+          "Licensed SFX, clean dialogue mix & color pass"
+        ]
+      },
+      "relatedCaseSlugs": ["beep-reel-01", "beep-reel-02", "pizza-commercial-cut"],
+      "faqs": [
+        {
+          "id": "ve-1",
+          "question": "What video formats does SPAARK edit and deliver?",
+          "answer": "We deliver 9:16 vertical masters for Instagram Reels and YouTube Shorts, 16:9 widescreen cuts for YouTube and websites, and 4:5 or 1:1 paid social ad variants."
+        },
+        {
+          "id": "ve-2",
+          "question": "Do you work with clients outside Pune?",
+          "answer": "Yes. While our studio is based in Pune, Maharashtra, we collaborate remotely with creators, agencies, and brands across India and globally via cloud footage transfers."
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "slug": "motion-graphics",
+      "path": "/services/motion-graphics",
+      "title": "Motion Graphics",
+      "tagline": "2D animation, typography animation, transitions and visual effects.",
+      "metaTitle": "Motion Graphics & 2D Animation Studio in Pune | SPAARK",
+      "metaDescription": "Custom 2D animation, kinetic typography, SaaS UI explainers, logo stings, and visual effects crafted by SPAARK in Pune, Maharashtra.",
+      "canonicalPath": "/services/motion-graphics",
+      "robots": "index, follow",
+      "heroSummary": "We design expressive 2D motion systems, kinetic titles, and product UI animations that make complex ideas effortless to grasp in seconds.",
+      "detailedOverview": [
+        "Static screens rarely hold attention. Our motion graphics blend crisp vector storytelling, custom easing curves, and playful typographic rhythm so your product or brand identity feels alive.",
+        "From SaaS explainer films and brand intro sequences to custom transition packs for creators, every motion asset is tailored instead of pulled from generic stock presets."
+      ],
+      "deliverables": [
+        "2D Explainer & SaaS UI Animation",
+        "Kinetic Typography & Title Sequences",
+        "Custom Brand Intro & Logo Stings",
+        "Seamless Transitions & Visual Effects"
+      ],
+      "process": [
+        {
+          "step": "01 · Visual Storyboard",
+          "detail": "We map key scenes, type hierarchy, and brand color rules before animating a frame."
+        },
+        {
+          "step": "02 · Keyframe & Easing Craft",
+          "detail": "Smooth custom curves, tactile squash-and-stretch, and frame-accurate music sync."
+        },
+        {
+          "step": "03 · Multi-Ratio Renders",
+          "detail": "Clean ProRes/MP4 exports plus reusable alpha-channel overlays when needed."
+        }
+      ],
+      "pricingGuide": {
+        "model": "Project-Based Explainer or Motion Asset Pack",
+        "turnaround": "5–10 business days depending on animation length & illustration density",
+        "startingNote": "Quoted by duration (15s–90s), custom asset illustration needs, and sound design scope.",
+        "includes": [
+          "Styleframe approval before full animation",
+          "Custom typography & brand-token animation",
+          "High-bitrate MP4 & transparent overlay exports"
+        ]
+      },
+      "relatedCaseSlugs": ["mateya-intro", "saas-motion-explainer"],
+      "faqs": [
+        {
+          "id": "mg-1",
+          "question": "Can SPAARK animate our SaaS product or UI screenshots?",
+          "answer": "Yes. We turn Figma screens, product workflows, and feature launches into crisp 2D motion explainers like our SaaS Motion Explainer showcase."
+        },
+        {
+          "id": "mg-2",
+          "question": "Do you create custom intros and title packages for channels?",
+          "answer": "Yes. We design custom logo reveals, lower thirds, and repeatable title animations matched to your channel identity."
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "slug": "content-design",
+      "path": "/services/content-design",
+      "title": "Content Design",
+      "tagline": "Creative concepts, social media content, visual storytelling and content direction.",
+      "metaTitle": "Content Design & Social Media Storytelling | SPAARK Pune",
+      "metaDescription": "Scroll-stopping social content concepts, multi-brand reel series, AI-assisted visual storytelling, and creative direction by SPAARK.",
+      "canonicalPath": "/services/content-design",
+      "robots": "index, follow",
+      "heroSummary": "Great execution starts with a clear concept. We shape hooks, visual formats, AI-assisted story visuals, and multi-brand content pipelines.",
+      "detailedOverview": [
+        "Consistent social growth requires more than random edits—it needs repeatable formats with recognizable visual taste. We partner with social media managers, founders, and creators to ideate concepts before cameras even roll.",
+        "From multi-brand content systems (supporting teams like Buzzscript across Mateya, TidyBlueprints, and Butterscotch) to AI-assisted spiritual narratives and educational reels, we handle concept through final publish."
+      ],
+      "deliverables": [
+        "Hook & Concept Ideation",
+        "Repeatable Social Format Systems",
+        "AI-Assisted Visual Storyboarding",
+        "Multi-Platform Content Direction"
+      ],
+      "process": [
+        {
+          "step": "01 · Audience & Hook Audit",
+          "detail": "Identify what stops your target viewer and which visual formats fit your voice."
+        },
+        {
+          "step": "02 · Concept & Script Direction",
+          "detail": "Develop punchy talking points, visual cues, and shot prompts for effortless filming."
+        },
+        {
+          "step": "03 · Design & Iteration Loop",
+          "detail": "Refine thumbnails, pacing, and narrative hooks based on live performance."
+        }
+      ],
+      "pricingGuide": {
+        "model": "Monthly Creative Direction + Production Partnership",
+        "turnaround": "Weekly concept sprints with continuous delivery",
+        "startingNote": "Tailored for creators, educational institutes, and social media agencies managing 1 or multiple brand channels.",
+        "includes": [
+          "Repeatable series format blueprint",
+          "Visual moodboards, hooks & shooting cues",
+          "Direct collaboration with SPAARK editors"
+        ]
+      },
+      "relatedCaseSlugs": ["beep-reel-02", "mateya-intro"],
+      "faqs": [
+        {
+          "id": "cd-1",
+          "question": "Does SPAARK help with content ideas if we only have a rough topic?",
+          "answer": "Yes. We regularly help coaching institutes, founders, and creators turn raw subject expertise into structured hooks, scripts, and visual formats."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "slug": "shoot-and-production",
+      "path": "/services/shoot-and-production",
+      "title": "Shoot & Production",
+      "tagline": "Creative shoots, video production and visual execution.",
+      "metaTitle": "Creative Video Shoots & Production in Pune | SPAARK",
+      "metaDescription": "End-to-end creative shoots, lighting, camera direction, event highlights, and post-production finishing in Pune, Maharashtra by SPAARK.",
+      "canonicalPath": "/services/shoot-and-production",
+      "robots": "index, follow",
+      "heroSummary": "Hands-on on-set direction, lighting, filming, and seamless post-production handoff across Pune and surrounding locations.",
+      "detailedOverview": [
+        "When your project needs fresh footage rather than remote raw files, our Pune crew handles set styling, camera movement, lighting design, and on-set direction.",
+        "Because the same creative team directing the shoot also edits and grades the final cut, zero energy gets lost between production and post."
+      ],
+      "deliverables": [
+        "On-Location & Studio Shoots (Pune)",
+        "Commercial & Product Videography",
+        "Event Coverage & Highlight Reels",
+        "Color Grading & Final Master Delivery"
+      ],
+      "process": [
+        {
+          "step": "01 · Pre-Production & Shot List",
+          "detail": "Lock locations, lighting mood, props, and frame-by-frame shot plans."
+        },
+        {
+          "step": "02 · Production Day",
+          "detail": "Directed camera, audio capture, and lighting choreography built for clean post edits."
+        },
+        {
+          "step": "03 · Edit, Grade & Sound",
+          "detail": "Seamless in-house post-production straight through final delivery."
+        }
+      ],
+      "pricingGuide": {
+        "model": "Half-Day / Full-Day Pune Shoot + Post-Production Bundle",
+        "turnaround": "5–7 days from shoot wrap to finished commercial or event cut",
+        "startingNote": "Quoted by shoot location, lighting/crew setup requirements, and final deliverable count.",
+        "includes": [
+          "Pre-shoot storyboard & shot list",
+          "On-set direction, filming & audio capture",
+          "Complete in-house editing, color & sound finish"
+        ]
+      },
+      "relatedCaseSlugs": ["pizza-commercial-cut", "beep-reel-01"],
+      "faqs": [
+        {
+          "id": "sp-1",
+          "question": "Where does SPAARK conduct physical video shoots?",
+          "answer": "Our production crew operates primarily in Pune, Maharashtra and nearby cities, covering brand shoots, studio setups, and live events."
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "beep-video-1",
+      "slug": "beep-reel-01",
+      "path": "/work/beep-reel-01",
+      "title": "Beep — Reel 01",
+      "category": "Video Editing",
+      "orientation": "vertical",
+      "format": "9:16 Vertical Reel",
+      "summary": "High-tempo vertical edit pairing sharp pacing, clean sound cues, and social-first framing.",
+      "briefNotes": "Vertical 9:16 reel cut built for mobile retention with rhythmic transitions and punchy audio sync.",
+      "deliverables": ["Vertical Reel Cut", "Sound Design", "Social Master"],
+      "accentBg": "#162820",
+      "accentInk": "#f3f0d0",
+      "accentHighlight": "#c8eb6a",
+      "videoSrc": "/work/vertical/beep-1.mp4",
+      "posterAlt": "Preview frame of Beep Reel 01 vertical video edit by SPAARK",
+      "uploadDate": "2026-11-19",
+      "durationIso": "PT35S",
+      "metaTitle": "Beep — Reel 01 — Video Editing Case Study | SPAARK",
+      "metaDescription": "High-tempo vertical edit pairing sharp pacing, clean sound cues, and social-first framing. 9:16 Vertical Reel showcase by SPAARK Creative & Motion Studio in Pune, Maharashtra.",
+      "canonicalPath": "/work/beep-reel-01",
+      "robots": "index, follow",
+      "clientType": "Beep Career — Skills & Certification Platform",
+      "challenge": "Capture attention on fast-moving social feeds while communicating career certification value clearly on mobile.",
+      "approach": "Built a tight 9:16 rhythmic edit pairing rapid visual transitions, crisp readable typography, and punchy sound design cues.",
+      "outcome": "A repeatable vertical reel structure tailored for high viewer retention on Instagram Reels and YouTube Shorts.",
+      "relatedServiceSlug": "video-editing"
+    },
+    {
+      "id": "beep-video-2",
+      "slug": "beep-reel-02",
+      "path": "/work/beep-reel-02",
+      "title": "Beep — Reel 02",
+      "category": "Content Design",
+      "orientation": "vertical",
+      "format": "9:16 Vertical Reel",
+      "summary": "Snappy vertical storytelling designed to hold attention from the opening frame.",
+      "briefNotes": "Second vertical cut in the Beep series focusing on kinetic pacing, visual continuity, and clean audio mix.",
+      "deliverables": ["Vertical Storytelling", "Pacing & Cuts", "Audio Mix"],
+      "accentBg": "#24513f",
+      "accentInk": "#f3f0d0",
+      "accentHighlight": "#f2bfa4",
+      "videoSrc": "/work/vertical/beep-2.mp4",
+      "posterAlt": "Preview frame of Beep Reel 02 social storytelling edit by SPAARK",
+      "uploadDate": "2026-12-14",
+      "durationIso": "PT32S",
+      "metaTitle": "Beep — Reel 02 — Content Design Case Study | SPAARK",
+      "metaDescription": "Snappy vertical storytelling designed to hold attention from the opening frame. 9:16 Vertical Reel showcase by SPAARK Creative & Motion Studio in Pune, Maharashtra.",
+      "canonicalPath": "/work/beep-reel-02",
+      "robots": "index, follow",
+      "clientType": "Beep Career — Social Media Campaign",
+      "challenge": "Maintain momentum across a multi-part vertical series without feeling repetitive.",
+      "approach": "Varied pacing beats, visual hooks, and clean audio mixing to keep the narrative moving smoothly from start to finish.",
+      "outcome": "Cohesive follow-up reel extending the campaign visual language across mobile feeds.",
+      "relatedServiceSlug": "content-design"
+    },
+    {
+      "id": "mateya-intro",
+      "slug": "mateya-intro",
+      "path": "/work/mateya-intro",
+      "title": "Mateya Intro",
+      "category": "Motion Graphics",
+      "orientation": "vertical",
+      "format": "9:16 Vertical Reel",
+      "summary": "Dynamic intro reel combining bold motion framing, typography rhythm, and crisp transitions.",
+      "briefNotes": "Vertical brand introduction reel crafted to establish visual tone immediately on social feeds.",
+      "deliverables": ["Intro Sequence", "Motion Framing", "Sound Sync"],
+      "accentBg": "#1f1938",
+      "accentInk": "#f3f0d0",
+      "accentHighlight": "#d8cff8",
+      "videoSrc": "/work/vertical/mateya-intro.mp4",
+      "posterAlt": "Preview frame of Mateya Intro motion graphics reel by SPAARK",
+      "uploadDate": "2026-06-24",
+      "durationIso": "PT22S",
+      "metaTitle": "Mateya Intro — Motion Graphics Case Study | SPAARK",
+      "metaDescription": "Dynamic intro reel combining bold motion framing, typography rhythm, and crisp transitions. 9:16 Vertical Reel showcase by SPAARK Creative & Motion Studio in Pune, Maharashtra.",
+      "canonicalPath": "/work/mateya-intro",
+      "robots": "index, follow",
+      "clientType": "Mateya (Multi-Brand Social Collaboration)",
+      "challenge": "Establish brand tone and visual energy within the very first two seconds of a vertical intro reel.",
+      "approach": "Combined custom motion framing, bold typographic rhythm, and synced audio transitions in native 9:16 format.",
+      "outcome": "An expressive, signature brand introduction ready for social launch and pinned feed placement.",
+      "relatedServiceSlug": "motion-graphics"
+    },
+    {
+      "id": "pizza-v4",
+      "slug": "pizza-commercial-cut",
+      "path": "/work/pizza-commercial-cut",
+      "title": "Pizza — Commercial Cut",
+      "category": "Shoot & Production",
+      "orientation": "horizontal",
+      "format": "16:9 Widescreen",
+      "summary": "Appetite-driven commercial edit with crisp pacing, appetizing textures, and sound polish.",
+      "briefNotes": "Widescreen 16:9 promotional edit blending tight visual cuts with rich sound design and color polish.",
+      "deliverables": ["Commercial Edit", "Color & Polish", "Sound Design"],
+      "accentBg": "#38765e",
+      "accentInk": "#f3f0d0",
+      "accentHighlight": "#c8eb6a",
+      "videoSrc": "/work/horizontal/pizza-v4.mp4",
+      "posterAlt": "Preview frame of Pizza Commercial Cut widescreen film by SPAARK",
+      "uploadDate": "2026-12-24",
+      "durationIso": "PT28S",
+      "metaTitle": "Pizza — Commercial Cut — Shoot & Production Case Study | SPAARK",
+      "metaDescription": "Appetite-driven commercial edit with crisp pacing, appetizing textures, and sound polish. 16:9 Widescreen showcase by SPAARK Creative & Motion Studio in Pune, Maharashtra.",
+      "canonicalPath": "/work/pizza-commercial-cut",
+      "robots": "index, follow",
+      "clientType": "Food & Hospitality Commercial Showcase",
+      "challenge": "Translate tactile food textures and appetite appeal into a tight 16:9 promotional spot.",
+      "approach": "Tightened cut timing around sizzling sound cues, warm color polish, and energetic shot sequencing.",
+      "outcome": "A vibrant widescreen commercial cut suited for brand websites, digital displays, and social launches.",
+      "relatedServiceSlug": "shoot-and-production"
+    },
+    {
+      "id": "saas-animation",
+      "slug": "saas-motion-explainer",
+      "path": "/work/saas-motion-explainer",
+      "title": "SaaS Motion Explainer",
+      "category": "Motion Graphics",
+      "orientation": "horizontal",
+      "format": "16:9 Widescreen",
+      "summary": "Smooth 2D UI & motion graphics film turning product workflows into a clear visual story.",
+      "briefNotes": "Widescreen 16:9 motion design piece built with fluid UI animations, clean easing, and visual clarity.",
+      "deliverables": ["2D Motion Graphics", "UI Animation", "Explainer Cut"],
+      "accentBg": "#101a14",
+      "accentInk": "#f3f0d0",
+      "accentHighlight": "#d8cff8",
+      "videoSrc": "/work/horizontal/saas-animation.mp4",
+      "previewTimeSec": 2.2,
+      "posterAlt": "Preview frame of SaaS Motion Explainer 2D UI animation by SPAARK",
+      "uploadDate": "2026-08-26",
+      "durationIso": "PT42S",
+      "metaTitle": "SaaS Motion Explainer — Motion Graphics Case Study | SPAARK",
+      "metaDescription": "Smooth 2D UI & motion graphics film turning product workflows into a clear visual story. 16:9 Widescreen showcase by SPAARK Creative & Motion Studio in Pune, Maharashtra.",
+      "canonicalPath": "/work/saas-motion-explainer",
+      "robots": "index, follow",
+      "clientType": "SaaS & Creative Technology Showcase",
+      "challenge": "Show product UI interactions cleanly without overwhelming viewers with dense screen recordings.",
+      "approach": "Crafted smooth 2D UI motion animations with purposeful easing, focus highlights, and clear pacing.",
+      "outcome": "A clean 16:9 explainer film transforming software workflows into an approachable visual story.",
+      "relatedServiceSlug": "motion-graphics"
+    }
+  ],
+  "blogs": [
+    {
+      "id": "blog-reel-hooks",
+      "slug": "first-3-seconds-vertical-reel-editing",
+      "path": "/blog/first-3-seconds-vertical-reel-editing",
+      "title": "How to Structure High-Retention 9:16 Reels in the First 3 Seconds",
+      "category": "Video Editing",
+      "publishedAt": "2026-12-18",
+      "updatedAt": "2026-12-27",
+      "readTime": "4 min read",
+      "authorName": "Harshal",
+      "excerpt": "A practical editing framework from our Pune studio on opening visual hooks, kinetic pacing shifts, and layered sound cues that hold mobile attention.",
+      "coverImage": "/images/spaark-team.png",
+      "coverAlt": "SPAARK creative studio team editing workflow illustration",
+      "metaTitle": "How to Structure High-Retention 9:16 Reels | SPAARK Journal",
+      "metaDescription": "Learn how SPAARK structures opening 3-second visual hooks, rhythmic pacing shifts, and sound mixing for high-retention Instagram Reels and YouTube Shorts.",
+      "canonicalPath": "/blog/first-3-seconds-vertical-reel-editing",
+      "robots": "index, follow",
+      "relatedServiceSlug": "video-editing",
+      "sections": [
+        {
+          "questionHeading": "Why do most vertical reels lose viewers before second four?",
+          "paragraphs": [
+            "Mobile audiences decide within two to three seconds whether a video is worth finishing. Slow throat-clearing intros, flat audio levels, and delayed context push viewers straight to the next reel.",
+            "In our editing room at SPAARK, we treat frame 01 as a visual promise: pair an immediate motion change or cropped focal subject with clear dialogue or an opening contrast cut."
+          ],
+          "bullets": [
+            "Cut silent breaths before the first spoken word",
+            "Use subtle sound risers or texture hits on scene transitions",
+            "Place readable captions inside safe mobile zones away from social UI overlays"
+          ]
+        },
+        {
+          "questionHeading": "How do pacing shifts maintain retention across 30 seconds?",
+          "paragraphs": [
+            "Fast cutting everywhere causes viewer fatigue just as quickly as zero movement. Instead, alternate high-density B-roll bursts with crisp, stable moments when delivering key takeaways.",
+            "This rhythm lets educational creators, brands, and personalities communicate clearly while still feeling energetic on social feeds."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blog-saas-motion",
+      "slug": "2d-motion-explainers-vs-screen-recordings",
+      "path": "/blog/2d-motion-explainers-vs-screen-recordings",
+      "title": "Why SaaS & Product Brands Choose 2D Motion Explainers Over Raw Screen Captures",
+      "category": "Motion Graphics",
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-27",
+      "readTime": "4 min read",
+      "authorName": "Shubham",
+      "excerpt": "How simplified UI choreography, custom easing curves, and purposeful typography clarify software workflows faster than crowded cursor recordings.",
+      "coverImage": "/images/spaark-team.png",
+      "coverAlt": "SPAARK 2D motion design and UI animation team artwork",
+      "metaTitle": "2D Motion Explainers vs Raw Screen Recordings | SPAARK Journal",
+      "metaDescription": "Discover why stylized 2D UI animation and custom easing explain software products clearer and faster than unedited screen recordings.",
+      "canonicalPath": "/blog/2d-motion-explainers-vs-screen-recordings",
+      "robots": "index, follow",
+      "relatedServiceSlug": "motion-graphics",
+      "sections": [
+        {
+          "questionHeading": "What makes unedited screen recordings hard for new buyers to follow?",
+          "paragraphs": [
+            "Real software interfaces contain dozens of sidebars, toolbars, and small labels built for power users—not first-time visitors on a landing page or social feed.",
+            "When compressed into a 16:9 or 9:16 player, tiny mouse pointers vanish and viewers miss the core workflow."
+          ]
+        },
+        {
+          "questionHeading": "How does 2D UI animation simplify complex product flows?",
+          "paragraphs": [
+            "By rebuilding only the essential UI cards, prompts, and outcome states in clean 2D vector space, every camera push and transition directs attention to a single clear step.",
+            "Combined with tactile easing curves and subtle UI sound design, visitors understand the product value in under 45 seconds."
+          ],
+          "bullets": [
+            "Remove non-essential navigation chrome during product demos",
+            "Scale focal buttons and results smoothly using custom Bezier easing",
+            "Export clean masters suited for landing pages, Product Hunt, and paid ads"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blog-pune-production",
+      "slug": "planning-commercial-brand-shoot-in-pune",
+      "path": "/blog/planning-commercial-brand-shoot-in-pune",
+      "title": "Planning a Commercial Brand Shoot in Pune: Pre-Production to Color Finish",
+      "category": "Shoot & Production",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-27",
+      "readTime": "5 min read",
+      "authorName": "Tejas",
+      "excerpt": "How aligning shot lists, lighting moods, and in-house post-production prevents wasted shoot days and delivers cohesive brand visuals.",
+      "coverImage": "/images/spaark-team.png",
+      "coverAlt": "SPAARK creative production crew illustration",
+      "metaTitle": "Planning a Commercial Brand Shoot in Pune | SPAARK Journal",
+      "metaDescription": "End-to-end guide to planning creative brand shoots, lighting direction, and seamless post-production in Pune, Maharashtra with SPAARK Studio.",
+      "canonicalPath": "/blog/planning-commercial-brand-shoot-in-pune",
+      "robots": "index, follow",
+      "relatedServiceSlug": "shoot-and-production",
+      "sections": [
+        {
+          "questionHeading": "Why should your editing structure decide your shoot list?",
+          "paragraphs": [
+            "Many shoots capture hours of disconnected beauty shots that struggle to form a coherent story on the timeline. Before rolling a camera in Pune, we lock the target platform ratio (9:16 vs 16:9), opening hook shots, and sound transitions first.",
+            "Framing with safe headroom and intentional motion cues on set saves hours during post-production and delivers cleaner final cuts."
+          ],
+          "bullets": [
+            "Map both 16:9 landscape and 9:16 vertical safe frames on set",
+            "Capture natural product textures and ambient audio for sensory depth",
+            "Color-grade consistently against brand palette tones in post"
+          ]
+        }
+      ]
+    }
+  ],
+  "generalFaqs": [
+    {
+      "id": "faq-1",
+      "question": "What does SPAARK specialize in?",
+      "answer": "SPAARK is an independent creative and motion studio in Pune, Maharashtra specializing in Video Editing (Reels, YouTube, ads, brand films), Motion Graphics (2D animation, kinetic typography, SaaS explainers), Content Design, and Shoot & Production."
+    },
+    {
+      "id": "faq-2",
+      "question": "Where is SPAARK located and do you work remotely?",
+      "answer": "Our three-person core crew (Harshal, Shubham, and Tejas) is based in Pune, Maharashtra, India. We shoot locally in and around Pune and collaborate remotely with creators and brands across India and worldwide."
+    },
+    {
+      "id": "faq-3",
+      "question": "Who has SPAARK worked with?",
+      "answer": "SPAARK has edited and produced content for social media manager Buzzscript (across Mateya, TidyBlueprints, and Butterscotch), Pune engineering institute TechSummit Trainers, Beep Career, event host Neha Hebalkar, actor Roshni Kapoor (5M+ Instagram followers), Shivoham, and chess creator Amogh K."
+    },
+    {
+      "id": "faq-4",
+      "question": "How do I start a project with SPAARK?",
+      "answer": "Fill out the project brief form in our Contact section to send your Name, Email, Project Type, and Brief directly to our WhatsApp (+91 8767505476), or email us at sparkagency.in@gmail.com."
+    },
+    {
+      "id": "faq-5",
+      "question": "Do you handle both 9:16 vertical reels and 16:9 widescreen films?",
+      "answer": "Yes. We edit and animate native 9:16 vertical reels for Instagram and YouTube Shorts as well as 16:9 widescreen commercial films, SaaS explainers, and YouTube videos."
+    },
+    {
+      "id": "faq-6",
+      "question": "Can SPAARK help with AI-assisted visuals and story editing?",
+      "answer": "Yes. As shown in our work for spiritual storytelling pages like Shivoham, we blend AI-generated visual sequences with disciplined editing, pacing, and sound design."
+    }
+  ],
+  "redirects": [
+    { "from": "/video-editing", "to": "/services/video-editing", "status": 301 },
+    { "from": "/motion-graphics", "to": "/services/motion-graphics", "status": 301 },
+    { "from": "/content-design", "to": "/services/content-design", "status": 301 },
+    { "from": "/shoot-and-production", "to": "/services/shoot-and-production", "status": 301 },
+    { "from": "/reels", "to": "/services/video-editing", "status": 301 },
+    { "from": "/faqs", "to": "/faq", "status": 301 },
+    { "from": "/journal", "to": "/blog", "status": 301 }
+  ]
+}

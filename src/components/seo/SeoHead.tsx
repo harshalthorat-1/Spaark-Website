@@ -34,7 +34,8 @@ export const SeoHead: React.FC<{ route: ResolvedRoute }> = ({ route }) => {
     upsertMeta('property', 'og:type', route.ogType);
     upsertMeta('property', 'og:url', route.canonicalUrl);
     upsertMeta('property', 'og:image', route.ogImage);
-    upsertMeta('property', 'og:site_name', BUSINESS_INFO.name);
+    upsertMeta('property', 'og:image:alt', route.ogImageAlt);
+    upsertMeta('property', 'og:site_name', BUSINESS_INFO.brandName);
     upsertMeta('property', 'og:locale', 'en_IN');
 
     // Twitter / X Card
@@ -42,6 +43,7 @@ export const SeoHead: React.FC<{ route: ResolvedRoute }> = ({ route }) => {
     upsertMeta('name', 'twitter:title', route.title);
     upsertMeta('name', 'twitter:description', route.description);
     upsertMeta('name', 'twitter:image', route.ogImage);
+    upsertMeta('name', 'twitter:image:alt', route.ogImageAlt);
 
     // JSON-LD Structured Data
     const existing = document.getElementById('spaark-jsonld');

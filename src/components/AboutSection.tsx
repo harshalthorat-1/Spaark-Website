@@ -8,6 +8,7 @@ import './AboutSection.css';
 
 interface AboutSectionProps {
   onContactClick: () => void;
+  teamPhotoAlt?: string;
 }
 
 const CREW_MEMBERS = [
@@ -16,7 +17,10 @@ const CREW_MEMBERS = [
   { name: 'Tejas', handle: '@k_tejas_dabhade', url: 'https://www.instagram.com/k_tejas_dabhade/' },
 ];
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) => {
+export const AboutSection: React.FC<AboutSectionProps> = ({
+  onContactClick,
+  teamPhotoAlt = 'Cartoon illustration of the three-member SPAARK creative team taking a selfie',
+}) => {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -172,8 +176,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
               <div className="team-frame__img-wrap">
                 <img
                   src="/images/spaark-team.png"
-                  alt="Cartoon illustration of the three-member SPAARK creative team taking a selfie"
+                  alt={teamPhotoAlt}
                   loading="lazy"
+                  decoding="async"
                   className="team-frame__img"
                 />
               </div>

@@ -1,26 +1,27 @@
 import React from 'react';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import {
-  BUSINESS_INFO,
-  CASE_STUDIES_SEO,
-  SERVICES_SEO,
-  type ServicePageConfig,
-} from '../../seo/siteConfig';
+import type {
+  ProjectCaseConfig,
+  ServicePageConfig,
+  SpaarkCmsData,
+} from '../../cms/cmsTypes';
 import './SubPage.css';
 
 interface ServiceDetailPageProps {
   service: ServicePageConfig;
+  cms: SpaarkCmsData;
   onNavigatePath: (path: string) => void;
 }
 
 export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   service,
+  cms,
   onNavigatePath,
 }) => {
-  const relatedCases = CASE_STUDIES_SEO.filter((c) =>
+  const relatedCases: ProjectCaseConfig[] = cms.projects.filter((c) =>
     service.relatedCaseSlugs.includes(c.slug)
   );
-  const otherServices = SERVICES_SEO.filter((s) => s.slug !== service.slug);
+  const otherServices = cms.services.filter((s) => s.slug !== service.slug);
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
@@ -50,7 +51,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         <div className="subpage__grid">
           <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
             <section className="subpage__card">
-              <h2 className="subpage__h2">How SPAARK Approaches {service.title}</h2>
+              <h2 className="subpage__h2">How Does SPAARK Approach {service.title}?</h2>
               {service.detailedOverview.map((para, idx) => (
                 <p key={idx} style={{ margin: idx === 0 ? 0 : '12px 0 0', lineHeight: 1.65 }}>
                   {para}
@@ -59,7 +60,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             </section>
 
             <section className="subpage__card">
-              <h2 className="subpage__h2">Workflow &amp; Craft</h2>
+              <h2 className="subpage__h2">What Is Our {service.title} Process?</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 {service.process.map((item) => (
                   <div
@@ -78,9 +79,25 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               </div>
             </section>
 
+            <section className="subpage__card">
+              <h2 className="subpage__h2">How Is {service.title} Scoped &amp; Priced?</h2>
+              <p style={{ margin: 0, lineHeight: 1.6 }}>
+                <strong>Model:</strong> {service.pricingGuide.model}
+              </p>
+              <p style={{ margin: '8px 0 0', lineHeight: 1.6 }}>
+                <strong>Typical Turnaround:</strong> {service.pricingGuide.turnaround}
+              </p>
+              <p style={{ margin: '8px 0 0', lineHeight: 1.6 }}>{service.pricingGuide.startingNote}</p>
+              <ul className="subpage__list" style={{ marginTop: '14px' }}>
+                {service.pricingGuide.includes.map((inc) => (
+                  <li key={inc}>{inc}</li>
+                ))}
+              </ul>
+            </section>
+
             {service.faqs.length > 0 && (
               <section className="subpage__card">
-                <h2 className="subpage__h2">{service.title} FAQs</h2>
+                <h2 className="subpage__h2">Frequently Asked Questions About {service.title}</h2>
                 <div className="subpage__faq-list">
                   {service.faqs.map((faq) => (
                     <details key={faq.id} className="subpage__faq-item" open>
@@ -95,7 +112,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
 
           <aside style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <section className="subpage__card">
-              <h2 className="subpage__h2">Deliverables</h2>
+              <h2 className="subpage__h2">What Deliverables Are Included?</h2>
               <ul className="subpage__list">
                 {service.deliverables.map((d) => (
                   <li key={d}>{d}</li>
@@ -111,14 +128,14 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
                 <a
-                  href={`${BUSINESS_INFO.whatsappUrl}?text=${encodeURIComponent(
+                  href={`${cms.site.whatsappUrl}?text=${encodeURIComponent(
                     `Hi SPAARK, I want to inquire about ${service.title}.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-pill btn-pill--ghost"
                 >
-                  <span>WhatsApp {BUSINESS_INFO.whatsapp}</span>
+                  <span>WhatsApp {cms.site.whatsapp}</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               </div>
@@ -157,6 +174,14 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                     <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
                 ))}
+                <a
+                  href="/blog"
+                  className="subpage__pill-link"
+                  onClick={(e) => handleNav(e, '/blog')}
+                >
+                  <span>SPAARK Journal</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
                 <a
                   href="/faq"
                   className="subpage__pill-link"

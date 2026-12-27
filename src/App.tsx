@@ -14,20 +14,23 @@ import { ProjectModal } from './components/ProjectModal';
 import { SeoHead } from './components/seo/SeoHead';
 import { ServiceDetailPage } from './components/pages/ServiceDetailPage';
 import { CaseStudyPage } from './components/pages/CaseStudyPage';
+import { BlogListPage } from './components/pages/BlogListPage';
+import { BlogPostPage } from './components/pages/BlogPostPage';
 import { FaqPage } from './components/pages/FaqPage';
+import { StudioCmsPage } from './components/pages/StudioCmsPage';
 import { NotFoundPage } from './components/pages/NotFoundPage';
-import { PORTFOLIO_PROJECTS, type PortfolioProject } from './data/projects';
+import { clearCmsDraft, saveCmsDraft, useCmsData } from './cms/cmsStore';
+import type { PortfolioProject } from './data/projects';
 import {
-  REDIRECTS,
   normalizePathname,
   resolveRouteMeta,
 } from './seo/siteConfig';
 
 const SECTION_IDS: NavSectionId[] = ['home', 'services', 'work', 'about', 'contact'];
 
-function resolveRedirectPath(raw: string): string {
+function resolveRedirectPath(raw: string, redirects: { from: string; to: string }[]): string {
   const normalized = normalizePathname(raw);
-  const match = REDIRECTS.find((r) => normalizePathname(r.from) === normalized);
+  const match = redirects.find((r) => normalizePathname(r.from) === normalized);
   return match ? normalizePathname(match.to) : normalized;
 }
 
@@ -49,9 +52,11 @@ function scrollToSectionElement(id: NavSectionId) {
 }
 
 export function App({ initialPath }: { initialPath?: string }) {
+  const cms = useCmsData();
+
   const [pathname, setPathname] = useState<string>(() => {
-    if (initialPath) return resolveRedirectPath(initialPath);
-    if (typeof window !== 'undefined') return resolveRedirectPath(window.location.pathname);
+    if (initialPath) return resolveRedirectPath(initialPath, cms.redirects);
+    if (typeof window !== 'undefined') return resolveRedirectPath(window.location.pathname, cms.redirects);
     return '/';
   });
 
@@ -66,18 +71,18 @@ export function App({ initialPath }: { initialPath?: string }) {
     }
 
     const onPopState = () => {
-      setPathname(resolveRedirectPath(window.location.pathname));
+      setPathname(resolveRedirectPath(window.location.pathname, cms.redirects));
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [pathname]);
+  }, [pathname, cms.redirects]);
 
-  const route = useMemo(() => resolveRouteMeta(pathname), [pathname]);
+  const route = useMemo(() => resolveRouteMeta(pathname, cms), [pathname, cms]);
 
   const navigatePath = useCallback(
     (target: string) => {
       const [rawPath, hashPart] = target.split('#');
-      const cleanPath = resolveRedirectPath(rawPath || '/');
+      const cleanPath = resolveRedirectPath(rawPath || '/', cms.redirects);
       const nextUrl = hashPart ? `${cleanPath}#${hashPart}` : cleanPath;
 
       if (cleanPath !== pathname) {
@@ -98,7 +103,7 @@ export function App({ initialPath }: { initialPath?: string }) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
-    [pathname]
+    [pathname, cms.redirects]
   );
 
   const scrollToSection = useCallback(
@@ -180,10 +185,10 @@ export function App({ initialPath }: { initialPath?: string }) {
 
   const handleStepProject = (delta: number) => {
     if (!selectedProject) return;
-    const idx = PORTFOLIO_PROJECTS.findIndex((p) => p.id === selectedProject.id);
+    const idx = cms.projects.findIndex((p) => p.id === selectedProject.id);
     if (idx === -1) return;
-    const nextIdx = (idx + delta + PORTFOLIO_PROJECTS.length) % PORTFOLIO_PROJECTS.length;
-    setSelectedProject(PORTFOLIO_PROJECTS[nextIdx]);
+    const nextIdx = (idx + delta + cms.projects.length) % cms.projects.length;
+    setSelectedProject(cms.projects[nextIdx]);
   };
 
   const handleInquire = (serviceTitle: string) => {
@@ -216,7 +221,10 @@ export function App({ initialPath }: { initialPath?: string }) {
 
             <WorkSection onSelectProject={setSelectedProject} />
 
-            <AboutSection onContactClick={() => scrollToSection('contact')} />
+            <AboutSection
+              teamPhotoAlt={cms.mediaAlts.teamPhotoAlt}
+              onContactClick={() => scrollToSection('contact')}
+            />
 
             <TestimonialsSection />
 
@@ -232,19 +240,55 @@ export function App({ initialPath }: { initialPath?: string }) {
         )}
 
         {route.kind === 'service' && route.service && (
-          <ServiceDetailPage service={route.service} onNavigatePath={navigatePath} />
+          <ServiceDetailPage service={route.service} cms={cms} onNavigatePath={navigatePath} />
         )}
 
         {route.kind === 'case-study' && route.caseStudy && (
-          <CaseStudyPage caseStudy={route.caseStudy} onNavigatePath={navigatePath} />
+          <CaseStudyPage caseStudy={route.caseStudy} cms={cms} onNavigatePath={navigatePath} />
         )}
 
-        {route.kind === 'faq' && <FaqPage onNavigatePath={navigatePath} />}
+        {route.kind === 'blog-index' && (
+          <BlogListPage
+            blogs={cms.blogs}
+            services={cms.services}
+            onNavigatePath={navigatePath}
+          />
+        )}
+
+        {route.kind === 'blog-post' && route.blogPost && (
+          <BlogPostPage
+            post={route.blogPost}
+            allPosts={cms.blogs}
+            services={cms.services}
+            onNavigatePath={navigatePath}
+          />
+        )}
+
+        {route.kind === 'faq' && (
+          <FaqPage
+            faqs={cms.generalFaqs}
+            services={cms.services}
+            onNavigatePath={navigatePath}
+          />
+        )}
+
+        {route.kind === 'cms' && (
+          <StudioCmsPage
+            cms={cms}
+            onUpdateCms={saveCmsDraft}
+            onResetCms={clearCmsDraft}
+            onNavigatePath={navigatePath}
+          />
+        )}
 
         {route.kind === 'not-found' && <NotFoundPage onNavigatePath={navigatePath} />}
       </main>
 
-      <ReactiveFooter onNavigate={scrollToSection} />
+      <ReactiveFooter
+        onNavigate={scrollToSection}
+        onNavigatePath={navigatePath}
+        mediaAlts={cms.mediaAlts}
+      />
 
       <ProjectModal
         project={selectedProject}
@@ -252,6 +296,10 @@ export function App({ initialPath }: { initialPath?: string }) {
         onPrev={() => handleStepProject(-1)}
         onNext={() => handleStepProject(1)}
         onStartSimilar={handleInquire}
+        onOpenCaseStudy={(path) => {
+          setSelectedProject(null);
+          navigatePath(path);
+        }}
       />
     </>
   );

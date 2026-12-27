@@ -7,6 +7,7 @@
     { "source": "/content-design", "destination": "/services/content-design", "permanent": true },
     { "source": "/shoot-and-production", "destination": "/services/shoot-and-production", "permanent": true },
     { "source": "/reels", "destination": "/services/video-editing", "permanent": true },
-    { "source": "/faqs", "destination": "/faq", "permanent": true }
+    { "source": "/faqs", "destination": "/faq", "permanent": true },
+    { "source": "/journal", "destination": "/blog", "permanent": true }
   ]
 }

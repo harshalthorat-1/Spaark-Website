@@ -36,12 +36,14 @@ export function renderRoute(pathname: string) {
     `<meta property="og:type" content="${route.ogType}" />`,
     `<meta property="og:url" content="${escapeHtmlAttr(route.canonicalUrl)}" />`,
     `<meta property="og:image" content="${escapeHtmlAttr(route.ogImage)}" />`,
-    `<meta property="og:site_name" content="${escapeHtmlAttr(BUSINESS_INFO.name)}" />`,
+    `<meta property="og:image:alt" content="${escapeHtmlAttr(route.ogImageAlt)}" />`,
+    `<meta property="og:site_name" content="${escapeHtmlAttr(BUSINESS_INFO.brandName)}" />`,
     `<meta property="og:locale" content="en_IN" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtmlAttr(route.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtmlAttr(route.description)}" />`,
     `<meta name="twitter:image" content="${escapeHtmlAttr(route.ogImage)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtmlAttr(route.ogImageAlt)}" />`,
     jsonLdScript,
   ]
     .filter(Boolean)

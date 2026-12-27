@@ -1,24 +1,22 @@
 import React from 'react';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import {
-  CASE_STUDIES_SEO,
-  SERVICES_SEO,
-  type CaseStudyConfig,
-} from '../../seo/siteConfig';
+import type { ProjectCaseConfig, SpaarkCmsData } from '../../cms/cmsTypes';
 import './SubPage.css';
 
 interface CaseStudyPageProps {
-  caseStudy: CaseStudyConfig;
+  caseStudy: ProjectCaseConfig;
+  cms: SpaarkCmsData;
   onNavigatePath: (path: string) => void;
 }
 
 export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
   caseStudy,
+  cms,
   onNavigatePath,
 }) => {
   const isVertical = caseStudy.orientation === 'vertical';
-  const relatedService = SERVICES_SEO.find((s) => s.slug === caseStudy.relatedServiceSlug);
-  const otherCases = CASE_STUDIES_SEO.filter((c) => c.slug !== caseStudy.slug);
+  const relatedService = cms.services.find((s) => s.slug === caseStudy.relatedServiceSlug);
+  const otherCases = cms.projects.filter((c) => c.slug !== caseStudy.slug);
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
@@ -62,6 +60,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
               <video
                 src={caseStudy.videoSrc}
                 poster={caseStudy.posterSrc}
+                aria-label={caseStudy.posterAlt}
                 controls
                 playsInline
                 preload="metadata"
@@ -84,15 +83,15 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
                   <p style={{ margin: 0, lineHeight: 1.6 }}>{caseStudy.clientType}</p>
                 </div>
                 <div>
-                  <h3 className="subpage__h3">Challenge</h3>
+                  <h3 className="subpage__h3">What Was the Challenge?</h3>
                   <p style={{ margin: 0, lineHeight: 1.6 }}>{caseStudy.challenge}</p>
                 </div>
                 <div>
-                  <h3 className="subpage__h3">SPAARK Approach</h3>
+                  <h3 className="subpage__h3">How Did SPAARK Approach It?</h3>
                   <p style={{ margin: 0, lineHeight: 1.6 }}>{caseStudy.approach}</p>
                 </div>
                 <div>
-                  <h3 className="subpage__h3">Outcome</h3>
+                  <h3 className="subpage__h3">What Was the Outcome?</h3>
                   <p style={{ margin: 0, lineHeight: 1.6 }}>{caseStudy.outcome}</p>
                 </div>
               </div>
@@ -105,6 +104,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
               <ul className="subpage__list">
                 <li>Discipline: {caseStudy.category}</li>
                 <li>Format: {caseStudy.format}</li>
+                <li>Published: {caseStudy.uploadDate}</li>
                 {caseStudy.deliverables.map((d) => (
                   <li key={d}>{d}</li>
                 ))}

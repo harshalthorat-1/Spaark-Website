@@ -1,13 +1,15 @@
 import React from 'react';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { GENERAL_FAQS, SERVICES_SEO } from '../../seo/siteConfig';
+import type { FaqItem, ServicePageConfig } from '../../cms/cmsTypes';
 import './SubPage.css';
 
 interface FaqPageProps {
+  faqs: FaqItem[];
+  services: ServicePageConfig[];
   onNavigatePath: (path: string) => void;
 }
 
-export const FaqPage: React.FC<FaqPageProps> = ({ onNavigatePath }) => {
+export const FaqPage: React.FC<FaqPageProps> = ({ faqs, services, onNavigatePath }) => {
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
     onNavigatePath(path);
@@ -35,7 +37,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigatePath }) => {
           <section className="subpage__card">
             <h2 className="subpage__h2">Studio &amp; Process Q&amp;A</h2>
             <div className="subpage__faq-list">
-              {GENERAL_FAQS.map((item) => (
+              {faqs.map((item) => (
                 <details key={item.id} className="subpage__faq-item" open>
                   <summary>{item.question}</summary>
                   <p>{item.answer}</p>
@@ -48,7 +50,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigatePath }) => {
             <section className="subpage__card">
               <h2 className="subpage__h2">Service Guides</h2>
               <div className="subpage__related-links">
-                {SERVICES_SEO.map((s) => (
+                {services.map((s) => (
                   <a
                     key={s.slug}
                     href={s.path}
@@ -59,6 +61,14 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigatePath }) => {
                     <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
                 ))}
+                <a
+                  href="/blog"
+                  className="subpage__pill-link"
+                  onClick={(e) => handleNav(e, '/blog')}
+                >
+                  <span>SPAARK Journal</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
               </div>
             </section>
 

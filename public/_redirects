@@ -1,7 +1,7 @@
-# Redirects for changed URLs (HTTP 301)
-/video-editing        /services/video-editing        301
-/motion-graphics      /services/motion-graphics      301
-/content-design       /services/content-design       301
-/shoot-and-production /services/shoot-and-production 301
-/reels                /services/video-editing        301
-/faqs                 /faq                           301
+/video-editing           /services/video-editing          301
+/motion-graphics         /services/motion-graphics        301
+/content-design          /services/content-design         301
+/shoot-and-production    /services/shoot-and-production   301
+/reels                   /services/video-editing          301
+/faqs                    /faq                             301
+/journal                 /blog                            301

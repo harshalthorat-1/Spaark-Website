@@ -19,17 +19,15 @@ async function prerender() {
 
   try {
     const { renderRoute } = await vite.ssrLoadModule('/src/entry-server.tsx');
-    const {
-      SITE_URL,
-      getAllIndexablePaths,
-    } = await vite.ssrLoadModule('/src/seo/siteConfig.ts');
+    const { DEFAULT_CMS_DATA, buildRobotsTxt } = await vite.ssrLoadModule('/src/cms/cmsStore.ts');
+    const { SITE_URL, getAllIndexablePaths } = await vite.ssrLoadModule('/src/seo/siteConfig.ts');
 
-    const routesToRender = [...getAllIndexablePaths(), '/404'];
+    const indexable = getAllIndexablePaths(DEFAULT_CMS_DATA);
+    const routesToRender = [...indexable, '/studio-cms', '/404'];
 
     for (const routePath of routesToRender) {
       const { appHtml, headTags } = renderRoute(routePath);
 
-      // Strip base fallback <title>, description, and OG tags before injecting route-specific tags
       let pageHtml = templateHtml
         .replace(/\s*<title>[\s\S]*?<\/title>/i, '')
         .replace(/\s*<meta\s+name="description"[\s\S]*?\/>/i, '')
@@ -50,9 +48,8 @@ async function prerender() {
       }
     }
 
-    // Generate XML Sitemap from centralized route registry
+    // Generate XML Sitemap from centralized CMS registry
     const today = new Date().toISOString().split('T')[0];
-    const indexable = getAllIndexablePaths();
     const urlEntries = indexable
       .map((p) => {
         const loc = `${SITE_URL}${p === '/' ? '/' : p}`;
@@ -62,12 +59,16 @@ async function prerender() {
       .join('\n');
 
     const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`;
-
     fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
     fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
+    // Generate configurable robots.txt directly from CMS settings
+    const robotsTxt = buildRobotsTxt(DEFAULT_CMS_DATA, SITE_URL);
+    fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8');
+    fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8');
+
     console.log(
-      `[prerender] Generated ${routesToRender.length} static HTML pages and sitemap.xml`
+      `[prerender] Generated ${routesToRender.length} static HTML pages, sitemap.xml, and robots.txt`
     );
   } finally {
     await vite.close();

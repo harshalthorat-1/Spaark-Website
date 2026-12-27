@@ -3,28 +3,38 @@ import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
-const REDIRECT_MAP: Record<string, string> = {
-  '/video-editing': '/services/video-editing',
-  '/motion-graphics': '/services/motion-graphics',
-  '/content-design': '/services/content-design',
-  '/shoot-and-production': '/services/shoot-and-production',
-  '/reels': '/services/video-editing',
-  '/faqs': '/faq',
-};
+function loadCmsRouting() {
+  try {
+    const cmsPath = path.resolve(process.cwd(), 'src/cms/spaark.cms.json');
+    const cms = JSON.parse(fs.readFileSync(cmsPath, 'utf-8')) as {
+      services?: { path: string }[];
+      projects?: { path: string }[];
+      blogs?: { path: string }[];
+      redirects?: { from: string; to: string }[];
+    };
+    const redirectMap: Record<string, string> = {};
+    for (const r of cms.redirects ?? []) {
+      redirectMap[r.from] = r.to;
+    }
+    const knownPaths = new Set<string>([
+      '/',
+      '/faq',
+      '/blog',
+      '/studio-cms',
+      ...(cms.services ?? []).map((s) => s.path),
+      ...(cms.projects ?? []).map((p) => p.path),
+      ...(cms.blogs ?? []).map((b) => b.path),
+    ]);
+    return { redirectMap, knownPaths };
+  } catch {
+    return {
+      redirectMap: {} as Record<string, string>,
+      knownPaths: new Set<string>(['/']),
+    };
+  }
+}
 
-const KNOWN_PATHS = new Set([
-  '/',
-  '/services/video-editing',
-  '/services/motion-graphics',
-  '/services/content-design',
-  '/services/shoot-and-production',
-  '/work/beep-reel-01',
-  '/work/beep-reel-02',
-  '/work/mateya-intro',
-  '/work/pizza-commercial-cut',
-  '/work/saas-motion-explainer',
-  '/faq',
-]);
+const { redirectMap: REDIRECT_MAP, knownPaths: KNOWN_PATHS } = loadCmsRouting();
 
 function normalizePath(url: string): string {
   const clean = url.split('?')[0].split('#')[0];
