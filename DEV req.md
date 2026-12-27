@@ -113,15 +113,6 @@ The website owner should be able to:
 - Configure individual SEO metadata.
 - Add service-specific FAQs.
 
-### Blog Management
-- Create, edit and delete blog articles.
-- Add featured images.
-- Manage categories and tags.
-- Add author information.
-- Customize SEO titles and descriptions.
-- Configure article URLs.
-- Publish and unpublish articles.
-
 ### Global Content Management
 - Edit website text and images.
 - Update contact information.
