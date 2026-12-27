@@ -4,7 +4,7 @@ import { SpaarkScallopBadge } from './HuggoElements';
 import { MagneticButton } from './motion/MagneticButton';
 import './Header.css';
 
-export type NavSectionId = 'home' | 'services' | 'work' | 'about' | 'contact';
+export type NavSectionId = 'home' | 'services' | 'work' | 'process' | 'about' | 'contact';
 
 interface HeaderProps {
   activeSection: NavSectionId;
