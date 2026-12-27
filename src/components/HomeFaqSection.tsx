@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, HelpCircle, Plus } from 'lucide-react';
 import type { FaqItem } from '../cms/cmsTypes';
 import { ScrollReveal } from './motion/ScrollReveal';
@@ -16,7 +16,9 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({
   onContactClick,
   onOpenFullFaq,
 }) => {
-  const visibleFaqs = faqs.slice(0, 5);
+  const featured = faqs.filter((item) => item.featuredOnHome);
+  const visibleFaqs = (featured.length > 0 ? featured : faqs).slice(0, 5);
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   return (
     <section id="faq" className="home-faq" aria-labelledby="home-faq-heading">
@@ -25,7 +27,7 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({
           <ScrollReveal>
             <span className="section-eyebrow">
               <HelpCircle size={13} aria-hidden="true" />
-              Quick Answers
+              Frequently Asked Questions
             </span>
           </ScrollReveal>
 
@@ -39,7 +41,7 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({
 
           <ScrollReveal delayMs={120}>
             <p className="home-faq__desc">
-              Straight answers on turnaround times, how raw footage works, revision rounds, and working with our Pune team remotely or in person.
+              Hover over any question to reveal its answer immediately — or browse our complete categorized FAQ directory.
             </p>
           </ScrollReveal>
 
@@ -69,20 +71,50 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({
           </ScrollReveal>
         </div>
 
-        <div className="home-faq__list" role="region" aria-label="Frequently Asked Questions">
-          {visibleFaqs.map((item, idx) => (
-            <details key={item.id} className="home-faq__item" open={idx === 0}>
-              <summary className="home-faq__question">
-                <span>{item.question}</span>
-                <span className="home-faq__icon" aria-hidden="true">
-                  <Plus size={16} />
-                </span>
-              </summary>
-              <div className="home-faq__answer">
-                <p>{item.answer}</p>
+        <div
+          className="home-faq__list"
+          role="region"
+          aria-label="Frequently Asked Questions"
+          onMouseLeave={() => setActiveId(null)}
+        >
+          {visibleFaqs.map((item, idx) => {
+            const isOpen = activeId === item.id;
+            return (
+              <div
+                key={item.id}
+                className={`home-faq__item ${isOpen ? 'is-open' : ''}`}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== 'touch') setActiveId(item.id);
+                }}
+                onMouseEnter={() => setActiveId(item.id)}
+              >
+                <button
+                  type="button"
+                  className="home-faq__question"
+                  aria-expanded={isOpen}
+                  aria-controls={`home-faq-panel-${item.id}`}
+                  onClick={() => setActiveId((prev) => (prev === item.id ? null : item.id))}
+                >
+                  <span className="home-faq__question-text">
+                    <span className="home-faq__num">{idx + 1}.</span> {item.question}
+                  </span>
+                  <span className="home-faq__icon" aria-hidden="true">
+                    <Plus size={16} />
+                  </span>
+                </button>
+
+                <div
+                  id={`home-faq-panel-${item.id}`}
+                  className="home-faq__answer-wrap"
+                  aria-hidden={!isOpen}
+                >
+                  <div className="home-faq__answer">
+                    <p>{item.answer}</p>
+                  </div>
+                </div>
               </div>
-            </details>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

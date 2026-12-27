@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, BriefcaseBusiness } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import type { NavSectionId } from './Header';
 import type { MediaAltConfig } from '../cms/cmsTypes';
@@ -508,6 +508,20 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({
                     </button>
                   )
                 )}
+
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSfqxh9ruuLcfazd7EEQU3vzxmif_waJOnVev25BStW3f2H9Kw/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-3d-btn social-3d-btn--work"
+                  title="Work with SPAARK — Collaborator & Project Form"
+                  aria-label="Work with us (opens Google Form in new tab)"
+                  onMouseEnter={() => setActiveSocialHint('Apply / Collaborate via Google Form')}
+                >
+                  <BriefcaseBusiness size={18} aria-hidden="true" />
+                  <span>Work with us</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
               </div>
               <div className="social-3d-note" aria-live="polite">
                 {activeSocialHint || '@spaark.agcy · discord.gg/bXrQeCGx4'}

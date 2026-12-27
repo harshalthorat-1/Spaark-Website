@@ -88,6 +88,16 @@
   box-shadow: 0 5px 0 var(--ht-cocoa);
 }
 
+.social-3d-btn--work {
+  background-color: var(--ht-ink);
+  color: var(--ht-lime);
+}
+
+.social-3d-btn--work:hover {
+  background-color: var(--ht-lime);
+  color: var(--ht-cocoa);
+}
+
 .social-3d-btn__icon {
   width: 30px;
   height: 30px;

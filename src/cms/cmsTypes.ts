@@ -8,6 +8,8 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
+  category?: string;
+  featuredOnHome?: boolean;
 }
 
 export interface CrewMemberConfig {

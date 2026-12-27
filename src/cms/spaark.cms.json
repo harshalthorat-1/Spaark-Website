@@ -558,34 +558,144 @@
   ],
   "generalFaqs": [
     {
-      "id": "faq-1",
-      "question": "What does SPAARK specialize in?",
-      "answer": "SPAARK is an independent creative and motion studio in Pune, Maharashtra specializing in Video Editing (Reels, YouTube, ads, brand films), Motion Graphics (2D animation, kinetic typography, SaaS explainers), Content Design, and Shoot & Production."
+      "id": "faq-main-services",
+      "category": "Services & Projects",
+      "featuredOnHome": true,
+      "question": "What services does SPAARK offer?",
+      "answer": "We offer video editing, motion graphics, creative strategy, social media content creation and professional video shoots to help brands stand out."
     },
     {
-      "id": "faq-2",
-      "question": "Where is SPAARK located and do you work remotely?",
-      "answer": "Our three-person core crew (Harshal, Shubham, and Tejas) is based in Pune, Maharashtra, India. We shoot locally in and around Pune and collaborate remotely with creators and brands across India and worldwide."
+      "id": "faq-main-who",
+      "category": "General Questions",
+      "featuredOnHome": true,
+      "question": "Who can work with SPAARK?",
+      "answer": "We work with startups, businesses, established brands, influencers and content creators looking to create impactful digital content."
     },
     {
-      "id": "faq-3",
-      "question": "Who has SPAARK worked with?",
-      "answer": "SPAARK has edited and produced content for social media manager Buzzscript (across Mateya, TidyBlueprints, and Butterscotch), Pune engineering institute TechSummit Trainers, Beep Career, event host Neha Hebalkar, actor Roshni Kapoor (5M+ Instagram followers), Shivoham, and chess creator Amogh K."
+      "id": "faq-main-cost",
+      "category": "Pricing & Payments",
+      "featuredOnHome": true,
+      "question": "How much do your services cost?",
+      "answer": "Our pricing depends on your project requirements, complexity and deliverables. Get in touch with us for a customized quotation."
     },
     {
-      "id": "faq-4",
-      "question": "How do I start a project with SPAARK?",
-      "answer": "Fill out the project brief form in our Contact section to send your Name, Email, Project Type, and Brief directly to our WhatsApp (+91 8767505476), or email us at sparkagency.in@gmail.com."
+      "id": "faq-main-timeline",
+      "category": "Process & Delivery",
+      "featuredOnHome": true,
+      "question": "How long does it take to complete a project?",
+      "answer": "Project timelines depend on the scope and complexity. We'll discuss the requirements and confirm a delivery timeline before starting."
     },
     {
-      "id": "faq-5",
-      "question": "Do you handle both 9:16 vertical reels and 16:9 widescreen films?",
-      "answer": "Yes. We edit and animate native 9:16 vertical reels for Instagram and YouTube Shorts as well as 16:9 widescreen commercial films, SaaS explainers, and YouTube videos."
+      "id": "faq-main-start",
+      "category": "Process & Delivery",
+      "featuredOnHome": true,
+      "question": "How can I get started with SPAARK?",
+      "answer": "Simply reach out through our contact form or social media. Tell us about your project, and we'll connect with you to discuss the next steps."
     },
     {
-      "id": "faq-6",
-      "question": "Can SPAARK help with AI-assisted visuals and story editing?",
-      "answer": "Yes. As shown in our work for spiritual storytelling pages like Shivoham, we blend AI-generated visual sequences with disciplined editing, pacing, and sound design."
+      "id": "faq-gen-what-is-spaark",
+      "category": "General Questions",
+      "featuredOnHome": false,
+      "question": "What is SPAARK?",
+      "answer": "SPAARK is a creative agency focused on helping brands, businesses and creators grow through engaging video content, motion graphics and creative digital solutions."
+    },
+    {
+      "id": "faq-gen-outside-india",
+      "category": "General Questions",
+      "featuredOnHome": false,
+      "question": "Do you work with clients outside India?",
+      "answer": "Yes! We are open to working with clients from different locations. Our communication and project delivery can be managed remotely."
+    },
+    {
+      "id": "faq-svc-video-types",
+      "category": "Services & Projects",
+      "featuredOnHome": false,
+      "question": "What types of videos do you edit?",
+      "answer": "We edit Instagram Reels, YouTube videos, promotional videos, advertisements, brand films, product videos, educational content and more."
+    },
+    {
+      "id": "faq-svc-full-production",
+      "category": "Services & Projects",
+      "featuredOnHome": false,
+      "question": "Can SPAARK handle complete content production?",
+      "answer": "Yes. We can help with creative concepts, content planning, shooting, editing and final delivery, depending on your project requirements."
+    },
+    {
+      "id": "faq-svc-motion",
+      "category": "Services & Projects",
+      "featuredOnHome": false,
+      "question": "Do you provide motion graphics and animations?",
+      "answer": "Absolutely. We create custom motion graphics, animated typography, logo animations, visual effects and other engaging animations."
+    },
+    {
+      "id": "faq-svc-monthly-social",
+      "category": "Services & Projects",
+      "featuredOnHome": false,
+      "question": "Can you manage monthly social media content?",
+      "answer": "Yes. We offer monthly content packages designed around your brand's goals, posting requirements and content strategy."
+    },
+    {
+      "id": "faq-price-monthly",
+      "category": "Pricing & Payments",
+      "featuredOnHome": false,
+      "question": "Do you offer monthly packages?",
+      "answer": "Yes. We offer flexible monthly packages for brands and creators who need consistent content production."
+    },
+    {
+      "id": "faq-price-terms",
+      "category": "Pricing & Payments",
+      "featuredOnHome": false,
+      "question": "What are your payment terms?",
+      "answer": "Payment terms depend on the project. Typically, we require an advance payment before starting work, with the remaining amount settled according to the agreed milestones."
+    },
+    {
+      "id": "faq-price-custom",
+      "category": "Pricing & Payments",
+      "featuredOnHome": false,
+      "question": "Do you offer custom packages?",
+      "answer": "Yes. We can create customized packages based on your budget, content requirements and business goals."
+    },
+    {
+      "id": "faq-proc-revisions",
+      "category": "Process & Delivery",
+      "featuredOnHome": false,
+      "question": "Can I request revisions?",
+      "answer": "Yes. We provide revisions according to the scope and revision terms agreed upon before the project begins."
+    },
+    {
+      "id": "faq-proc-final-files",
+      "category": "Process & Delivery",
+      "featuredOnHome": false,
+      "question": "Will I receive the final edited files?",
+      "answer": "Yes. We deliver the agreed final assets in the required formats and resolutions."
+    },
+    {
+      "id": "faq-proc-references",
+      "category": "Process & Delivery",
+      "featuredOnHome": false,
+      "question": "Can I provide my own references and creative ideas?",
+      "answer": "Of course! We encourage clients to share references, inspirations and creative directions so we can understand their vision better."
+    },
+    {
+      "id": "faq-collab-how",
+      "category": "Collaboration",
+      "featuredOnHome": false,
+      "question": "How can I collaborate with SPAARK?",
+      "answer": "You can reach out through our contact form, email or Instagram. Tell us about your project, and our team will get back to you."
+    },
+    {
+      "id": "faq-collab-longterm",
+      "category": "Collaboration",
+      "featuredOnHome": false,
+      "question": "Do you work with long-term clients?",
+      "answer": "Yes. We welcome long-term collaborations and ongoing creative partnerships."
+    },
+    {
+      "id": "faq-collab-portfolio",
+      "category": "Collaboration",
+      "featuredOnHome": false,
+      "question": "Can I see your previous work?",
+      "answer": "Absolutely. Visit our Portfolio section to explore selected projects and creative work."
     }
   ],
   "redirects": [
