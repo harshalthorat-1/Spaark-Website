@@ -2,7 +2,7 @@
   position: relative;
   padding-top: clamp(56px, 7.5svh, 96px);
   padding-bottom: clamp(56px, 7.5svh, 96px);
-  background-color: var(--ht-paper);
+  background-color: var(--ht-stone);
   color: var(--ht-cocoa);
   overflow: hidden;
 }
@@ -61,7 +61,7 @@
 .home-faq__item {
   border-radius: 18px;
   border: 2.5px solid var(--ht-cocoa);
-  background-color: #fff6e0;
+  background-color: var(--ht-card);
   box-shadow: 0 4px 0 var(--ht-cocoa);
   transition:
     transform 220ms var(--ease-out-expo),

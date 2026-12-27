@@ -2,22 +2,22 @@
   min-height: 76vh;
   padding-top: clamp(104px, 12vh, 138px);
   padding-bottom: clamp(64px, 8vw, 110px);
-  background: radial-gradient(110% 80% at 50% 10%, var(--ht-lime2), var(--ht-lime) 48%, #b6e11a);
+  background: #EFEFED;
   color: var(--ht-ink);
 }
 
 .subpage--paper {
-  background: var(--ht-paper);
+  background: #EFEFED;
   color: var(--ht-cocoa);
 }
 
 .subpage--blush {
-  background: var(--ht-blush);
+  background: var(--ht-stone);
   color: var(--ht-cocoa);
 }
 
 .subpage--peach {
-  background: var(--ht-peach);
+  background: var(--ht-stone);
   color: var(--ht-cocoa);
 }
 
@@ -59,7 +59,7 @@
 }
 
 .subpage__card {
-  background-color: var(--ht-paper);
+  background-color: var(--ht-card);
   color: var(--ht-cocoa);
   border-radius: 20px;
   border: 2.5px solid var(--ht-cocoa);

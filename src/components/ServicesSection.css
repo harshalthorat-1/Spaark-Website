@@ -73,7 +73,7 @@
   text-align: left;
   width: 100%;
   border: 2.5px solid var(--ht-cocoa);
-  background-color: var(--ht-paper);
+  background-color: var(--ht-card);
   color: var(--ht-cocoa);
   border-radius: 16px;
   padding: clamp(12px, 1.7svh, 24px) clamp(16px, 2vw, 24px);

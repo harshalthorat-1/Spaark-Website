@@ -2,7 +2,7 @@
   position: relative;
   padding-top: clamp(58px, 7.8svh, 98px);
   padding-bottom: clamp(58px, 7.8svh, 98px);
-  background-color: var(--ht-lime);
+  background-color: var(--ht-paper);
   color: var(--ht-cocoa);
   border-top: 2.5px solid var(--ht-cocoa);
   border-bottom: 2.5px solid var(--ht-cocoa);

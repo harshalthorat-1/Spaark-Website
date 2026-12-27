@@ -67,7 +67,7 @@
   padding: 8px 14px 8px 9px;
   border-radius: 14px;
   border: 2px solid var(--ht-cocoa);
-  background-color: var(--ht-paper);
+  background-color: var(--ht-card);
   color: var(--ht-cocoa);
   font-family: var(--font-display);
   font-size: 13px;
@@ -152,7 +152,7 @@
   position: relative;
   width: 100%;
   height: clamp(190px, 24vw, 270px);
-  background: linear-gradient(180deg, var(--ht-paper) 0%, #fff4db 100%);
+  background: linear-gradient(180deg, #EFEFED 0%, #E3E3DE 100%);
   overflow: hidden;
   user-select: none;
   touch-action: pan-y;

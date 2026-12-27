@@ -167,7 +167,7 @@
   width: clamp(280px, 26vw, 356px);
   flex-shrink: 0;
   border-radius: 18px;
-  background-color: var(--ht-paper);
+  background-color: var(--ht-card);
   color: var(--ht-cocoa);
   border: 2.5px solid var(--ht-cocoa);
   padding: clamp(20px, 2.2vw, 26px);

@@ -51,7 +51,7 @@
   padding: 4px;
   border-radius: var(--radius-pill);
   border: 2.5px solid var(--ht-ink);
-  background: var(--ht-paper);
+  background: var(--ht-card);
   box-shadow: 0 4px 0 var(--ht-ink);
 }
 
