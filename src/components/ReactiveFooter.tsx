@@ -513,14 +513,15 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({
                   href="https://docs.google.com/forms/d/e/1FAIpQLSfqxh9ruuLcfazd7EEQU3vzxmif_waJOnVev25BStW3f2H9Kw/viewform"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="social-3d-btn social-3d-btn--work"
-                  title="Work with SPAARK — Collaborator & Project Form"
-                  aria-label="Work with us (opens Google Form in new tab)"
-                  onMouseEnter={() => setActiveSocialHint('Apply / Collaborate via Google Form')}
+                  className="social-3d-btn social-3d-btn--join"
+                  title="Join SPAARK — Collaborator & Project Form"
+                  aria-label="Join SPAARK (opens Google Form in new tab)"
+                  onMouseEnter={() => setActiveSocialHint('Join SPAARK · Collaborator & Project Form')}
                 >
-                  <BriefcaseBusiness size={18} aria-hidden="true" />
-                  <span>Work with us</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  <span className="social-3d-btn__badge" aria-hidden="true">
+                    <BriefcaseBusiness size={16} />
+                  </span>
+                  <span>Join SPAARK</span>
                 </a>
               </div>
               <div className="social-3d-note" aria-live="polite">

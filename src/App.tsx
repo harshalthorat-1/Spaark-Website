@@ -222,20 +222,20 @@ export function App({ initialPath }: { initialPath?: string }) {
 
             <WorkSection onSelectProject={setSelectedProject} />
 
-            <HomeFaqSection
-              faqs={cms.generalFaqs}
-              onContactClick={() => scrollToSection('contact')}
-              onOpenFullFaq={() => navigatePath('/faq')}
-            />
-
             <HowWeWorkSection onContactClick={() => scrollToSection('contact')} />
+
+            <TestimonialsSection />
 
             <AboutSection
               teamPhotoAlt={cms.mediaAlts.teamPhotoAlt}
               onContactClick={() => scrollToSection('contact')}
             />
 
-            <TestimonialsSection />
+            <HomeFaqSection
+              faqs={cms.generalFaqs}
+              onContactClick={() => scrollToSection('contact')}
+              onOpenFullFaq={() => navigatePath('/faq')}
+            />
 
             <div className="ht-join ht-join-duct" aria-hidden="true">
               <i className="ht-join-in" />

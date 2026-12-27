@@ -4,6 +4,7 @@
   padding-bottom: clamp(56px, 7.5svh, 96px);
   background-color: var(--ht-paper);
   color: var(--ht-cocoa);
+  border-top: 2.5px solid var(--ht-cocoa);
   overflow: hidden;
 }
 

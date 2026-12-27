@@ -55,16 +55,19 @@
 }
 
 .reactive-footer__socials {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 .social-3d-btn {
+  width: 100%;
+  min-height: 50px;
   display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 9px;
-  padding: 8px 14px 8px 9px;
+  padding: 8px 14px 8px 10px;
   border-radius: 14px;
   border: 2px solid var(--ht-cocoa);
   background-color: var(--ht-paper);
@@ -74,6 +77,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.03em;
+  white-space: nowrap;
   box-shadow: 0 3px 0 var(--ht-cocoa);
   cursor: pointer;
   transition:
@@ -83,19 +87,30 @@
 }
 
 .social-3d-btn:hover {
-  transform: translateY(-3px) scale(1.03);
+  transform: translateY(-3px) scale(1.02);
   background-color: var(--ht-yellow);
   box-shadow: 0 5px 0 var(--ht-cocoa);
 }
 
-.social-3d-btn--work {
-  background-color: var(--ht-ink);
-  color: var(--ht-lime);
+.social-3d-btn--join {
+  background-color: #9EE2FF;
+  color: var(--ht-cocoa);
 }
 
-.social-3d-btn--work:hover {
-  background-color: var(--ht-lime);
+.social-3d-btn--join:hover {
+  background-color: #74D4FF;
   color: var(--ht-cocoa);
+}
+
+.social-3d-btn__badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background-color: rgba(255, 250, 240, 0.72);
+  border: 1.5px solid var(--ht-cocoa);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .social-3d-btn__icon {
