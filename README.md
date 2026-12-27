@@ -16,9 +16,9 @@ Spaark Portfolio/
 │   │   └── spaark.cms.json # Single source of truth for pages, SEO, services, projects, blog, FAQs, ALTs & redirects
 │   ├── components/
 │   │   ├── motion/         # GSAP & IntersectionObserver animation primitives
-│   │   ├── pages/          # ServiceDetailPage, CaseStudyPage, BlogListPage, BlogPostPage, FaqPage, StudioCmsPage, NotFoundPage
+│   │   ├── pages/          # ServiceDetailPage, CaseStudyPage, BlogListPage, BlogPostPage, FaqPage, NotFoundPage
 │   │   ├── seo/            # Client-side metadata & JSON-LD manager (SeoHead)
-│   │   └── ...             # Header, Hero, ServicesSection, WorkSection, AboutSection, TestimonialsSection, ContactSection, ReactiveFooter
+│   │   └── ...             # Header, Hero, ServicesSection, WorkSection, HomeFaqSection, HowWeWorkSection, AboutSection, TestimonialsSection, ContactSection, ReactiveFooter
 │   ├── data/               # Typed re-export of CMS portfolio projects
 │   ├── seo/
 │   │   └── siteConfig.ts   # Route resolution, canonicals & dynamic JSON-LD builders
@@ -62,18 +62,9 @@ Copy `.env.example` to `.env` if overriding defaults locally or in your hosting 
 
 No API keys, passwords, or private tokens are required or stored in the repository. Contact inquiries open WhatsApp directly with the formatted brief.
 
-## Owner Content & SEO Management (CMS)
+## Content, SEO & Configuration (`src/cms/spaark.cms.json`)
 
-Owners can edit content without developer code changes in two ways:
-
-### Option A — Visual Owner Studio (`/studio-cms`)
-1. Visit `/studio-cms` (`noindex, nofollow`) in your browser.
-2. Edit Page Meta (`metaTitle`, `metaDescription`, `canonicalPath`, `robots` index/noindex), Image ALT texts, Services (add new services, edit pricing/processes/FAQs), Portfolio Projects, Blog Articles, General FAQs, and `robots.txt`.
-3. Preview changes live in your browser, then click **Export `spaark.cms.json`**.
-4. Upload/commit the exported file to `src/cms/spaark.cms.json` in your GitHub repository (via GitHub Web UI or git).
-
-### Option B — Direct JSON Editing (`src/cms/spaark.cms.json`)
-Edit `src/cms/spaark.cms.json` directly:
+All page metadata (`metaTitle`, `metaDescription`, `canonicalPath`, `robots` index/noindex), services, portfolio projects, blog articles, FAQs, image ALT texts, redirects, and `robots.txt` rules live in `src/cms/spaark.cms.json`:
 - **Add a Service Page:** Append a new object to `"services"` with a unique `"slug"` and `"path": "/services/<slug>"`.
 - **Add a Portfolio Project:** Append a new object to `"projects"` and place the `.mp4` under `public/work/`.
 - **Publish a Blog Article:** Add an entry to `"blogs"` with `"path": "/blog/<slug>"` and Q&A `"sections"`.
@@ -87,4 +78,4 @@ Connect this repository (`main` branch) to your own Vercel or Netlify account wi
 - **Build Command:** `npm run build`
 - **Output Directory:** `dist`
 
-No personal developer accounts or third-party CMS logins are required.
+No personal developer accounts or third-party logins are required.

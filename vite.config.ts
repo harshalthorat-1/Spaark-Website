@@ -20,7 +20,6 @@ function loadCmsRouting() {
       '/',
       '/faq',
       '/blog',
-      '/studio-cms',
       ...(cms.services ?? []).map((s) => s.path),
       ...(cms.projects ?? []).map((p) => p.path),
       ...(cms.blogs ?? []).map((b) => b.path),

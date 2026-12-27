@@ -6,6 +6,8 @@ import { Header, type NavSectionId } from './components/Header';
 import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
 import { WorkSection } from './components/WorkSection';
+import { HomeFaqSection } from './components/HomeFaqSection';
+import { HowWeWorkSection } from './components/HowWeWorkSection';
 import { AboutSection } from './components/AboutSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactSection } from './components/ContactSection';
@@ -17,9 +19,8 @@ import { CaseStudyPage } from './components/pages/CaseStudyPage';
 import { BlogListPage } from './components/pages/BlogListPage';
 import { BlogPostPage } from './components/pages/BlogPostPage';
 import { FaqPage } from './components/pages/FaqPage';
-import { StudioCmsPage } from './components/pages/StudioCmsPage';
 import { NotFoundPage } from './components/pages/NotFoundPage';
-import { clearCmsDraft, saveCmsDraft, useCmsData } from './cms/cmsStore';
+import { useCmsData } from './cms/cmsStore';
 import type { PortfolioProject } from './data/projects';
 import {
   normalizePathname,
@@ -221,6 +222,14 @@ export function App({ initialPath }: { initialPath?: string }) {
 
             <WorkSection onSelectProject={setSelectedProject} />
 
+            <HomeFaqSection
+              faqs={cms.generalFaqs}
+              onContactClick={() => scrollToSection('contact')}
+              onOpenFullFaq={() => navigatePath('/faq')}
+            />
+
+            <HowWeWorkSection onContactClick={() => scrollToSection('contact')} />
+
             <AboutSection
               teamPhotoAlt={cms.mediaAlts.teamPhotoAlt}
               onContactClick={() => scrollToSection('contact')}
@@ -268,15 +277,6 @@ export function App({ initialPath }: { initialPath?: string }) {
           <FaqPage
             faqs={cms.generalFaqs}
             services={cms.services}
-            onNavigatePath={navigatePath}
-          />
-        )}
-
-        {route.kind === 'cms' && (
-          <StudioCmsPage
-            cms={cms}
-            onUpdateCms={saveCmsDraft}
-            onResetCms={clearCmsDraft}
             onNavigatePath={navigatePath}
           />
         )}

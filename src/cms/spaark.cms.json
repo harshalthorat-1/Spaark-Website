@@ -40,7 +40,7 @@
   },
   "robots": {
     "allow": ["/"],
-    "disallow": ["/studio-cms"],
+    "disallow": [],
     "includeSitemap": true,
     "extraNotes": "Configurable crawler rules for SPAARK Creative & Motion Studio"
   },

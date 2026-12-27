@@ -41,7 +41,7 @@ export function normalizePathname(raw: string): string {
 }
 
 export interface ResolvedRoute {
-  kind: 'home' | 'service' | 'case-study' | 'blog-index' | 'blog-post' | 'faq' | 'cms' | 'not-found';
+  kind: 'home' | 'service' | 'case-study' | 'blog-index' | 'blog-post' | 'faq' | 'not-found';
   path: string;
   statusCode: 200 | 404;
   title: string;
@@ -384,22 +384,6 @@ export function resolveRouteMeta(
           { name: 'FAQ', url: canonical },
         ]),
       ],
-    };
-  }
-
-  if (path === '/studio-cms') {
-    return {
-      kind: 'cms',
-      path: '/studio-cms',
-      statusCode: 200,
-      title: 'SPAARK Owner Content & SEO Studio (CMS)',
-      description: 'Manage SPAARK pages, services, portfolio projects, blog articles, FAQs, image ALT tags, redirects, and robots configuration.',
-      canonicalUrl: `${siteUrl}/studio-cms`,
-      robots: 'noindex, nofollow',
-      ogType: 'website',
-      ogImage,
-      ogImageAlt: cms.site.ogImageAlt,
-      jsonLd: [],
     };
   }
 

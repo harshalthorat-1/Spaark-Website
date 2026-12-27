@@ -572,13 +572,6 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({
                 >
                   FAQ
                 </a>
-                <a
-                  href="/studio-cms"
-                  onClick={(e) => handleSubpageLink(e, '/studio-cms')}
-                  style={{ textDecoration: 'underline', opacity: 0.78 }}
-                >
-                  CMS
-                </a>
               </div>
             </div>
 
