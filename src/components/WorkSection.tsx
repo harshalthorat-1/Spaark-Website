@@ -8,7 +8,9 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { PORTFOLIO_PROJECTS, type PortfolioProject } from '../data/projects';
+import { useCmsData } from '../cms/cmsStore';
+import type { PortfolioProject } from '../data/projects';
+import { ResolvedVideo } from './common/ResolvedMedia';
 import { ensureGsapPlugins, prefersReducedMotion } from './motion/gsapSetup';
 import './WorkSection.css';
 
@@ -56,6 +58,9 @@ function shortClientCredit(clientType: string): string {
 }
 
 export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => {
+  const cms = useCmsData();
+  const allProjects = cms.projects;
+
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -72,17 +77,17 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
   const [blockedAudioId, setBlockedAudioId] = useState<string | null>(null);
 
   const visibleProjects = useMemo(() => {
-    if (formatFilter === 'all') return PORTFOLIO_PROJECTS;
-    return PORTFOLIO_PROJECTS.filter((p) => p.orientation === formatFilter);
-  }, [formatFilter]);
+    if (formatFilter === 'all') return allProjects;
+    return allProjects.filter((p) => p.orientation === formatFilter);
+  }, [allProjects, formatFilter]);
 
   const verticalCount = useMemo(
-    () => PORTFOLIO_PROJECTS.filter((p) => p.orientation === 'vertical').length,
-    []
+    () => allProjects.filter((p) => p.orientation === 'vertical').length,
+    [allProjects]
   );
   const horizontalCount = useMemo(
-    () => PORTFOLIO_PROJECTS.filter((p) => p.orientation === 'horizontal').length,
-    []
+    () => allProjects.filter((p) => p.orientation === 'horizontal').length,
+    [allProjects]
   );
 
   // Cumulative start timecode marks per visible clip
@@ -356,10 +361,11 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
           <div>
             <div className="work-eyebrow">
               <span className="work-eyebrow__num">01</span>
-              <span className="work-eyebrow__label">WORK</span>
+              <span className="work-eyebrow__label">{cms.homeContent?.workEyebrow?.replace(/^01\s*/, '') || 'WORK'}</span>
             </div>
             <h2 id="work-heading" className="work__heading">
-              Selected <em className="work__heading-italic">cuts</em>
+              {cms.homeContent?.workHeadingLine1 || 'Selected'}{' '}
+              <em className="work__heading-italic">{cms.homeContent?.workHeadingItalic || 'cuts'}</em>
             </h2>
           </div>
 
@@ -376,7 +382,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
                 className={`work__filter-btn ${formatFilter === 'all' ? 'is-active' : ''}`}
                 onClick={() => handleSelectFilter('all')}
               >
-                All Cuts ({PORTFOLIO_PROJECTS.length})
+                All Cuts ({allProjects.length})
               </button>
               <button
                 type="button"
@@ -453,11 +459,12 @@ export const WorkSection: React.FC<WorkSectionProps> = ({ onSelectProject }) => 
                         onSelectProject(project);
                       }}
                     >
-                      <video
+                      <ResolvedVideo
                         ref={(el) => {
                           videoRefs.current[project.id] = el;
                         }}
                         src={`${project.videoSrc}#t=${project.previewTimeSec ?? 0.5}`}
+                        poster={project.posterSrc}
                         muted={!isAudioOn}
                         loop
                         playsInline

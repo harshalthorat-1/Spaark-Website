@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import type { PortfolioProject } from '../data/projects';
 import { ensureGsapPlugins, prefersReducedMotion } from './motion/gsapSetup';
+import { ResolvedVideo } from './common/ResolvedMedia';
 
 interface ProjectModalProps {
   project: PortfolioProject | null;
@@ -131,7 +132,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             padding: isVertical ? '18px' : '0',
           }}
         >
-          <video
+          <ResolvedVideo
             key={project.id}
             src={project.videoSrc}
             poster={project.posterSrc}

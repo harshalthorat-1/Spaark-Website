@@ -3,7 +3,8 @@ import { ArrowUpRight, Film, Volume2, VolumeX } from 'lucide-react';
 import { MagneticButton } from './motion/MagneticButton';
 import { ensureGsapPlugins, prefersReducedMotion } from './motion/gsapSetup';
 import { SpaarkScallopBadge, WavyRibbonBanner } from './HuggoElements';
-import { PORTFOLIO_PROJECTS } from '../data/projects';
+import { useCmsData } from '../cms/cmsStore';
+import { ResolvedVideo } from './common/ResolvedMedia';
 import './Hero.css';
 
 interface HeroProps {
@@ -41,15 +42,18 @@ function renderAnimatedChars(text: string) {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
+  const cms = useCmsData();
   const heroRef = useRef<HTMLElement>(null);
   const preRef = useRef<HTMLDivElement>(null);
   const doodlesRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   const heroReels = useMemo(
-    () => PORTFOLIO_PROJECTS.filter((project) => project.orientation === 'vertical').slice(0, 3),
-    []
+    () => cms.projects.filter((project) => project.orientation === 'vertical').slice(0, 3),
+    [cms.projects]
   );
+
+  const exploreLabel = cms.homeContent?.heroExploreLabel || 'Explore Our Work';
 
   const [activeReel, setActiveReel] = useState(0);
   const [soundOn, setSoundOn] = useState(false);
@@ -504,7 +508,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
                   onExploreWork();
                 }}
               >
-                <span>Explore Our Work</span>
+                <span>{exploreLabel}</span>
                 <ArrowUpRight size={15} strokeWidth={2.5} className="hero__cta-arrow" aria-hidden="true" />
               </MagneticButton>
             </div>
@@ -552,7 +556,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
                         aria-pressed={isCenter}
                         onClick={() => (isCenter ? handleToggleSound() : setActiveReel(idx))}
                       >
-                        <video
+                        <ResolvedVideo
                           ref={(el) => {
                             videoRefs.current[idx] = el;
                           }}

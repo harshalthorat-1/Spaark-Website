@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import type { BlogPostConfig, ServicePageConfig } from '../../cms/cmsTypes';
+import { ResolvedImg } from '../common/ResolvedMedia';
 import './SubPage.css';
 
 interface BlogPostPageProps {
@@ -53,7 +54,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
           <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
             {post.coverImage && (
               <figure className="subpage__card" style={{ padding: '14px', margin: 0 }}>
-                <img
+                <ResolvedImg
                   src={post.coverImage}
                   alt={post.coverAlt}
                   loading="lazy"

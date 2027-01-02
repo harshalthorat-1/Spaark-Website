@@ -20,6 +20,7 @@ function loadCmsRouting() {
       '/',
       '/faq',
       '/blog',
+      '/admin',
       ...(cms.services ?? []).map((s) => s.path),
       ...(cms.projects ?? []).map((p) => p.path),
       ...(cms.blogs ?? []).map((b) => b.path),
@@ -87,6 +88,9 @@ function spaarkSeoRoutingPlugin(): Plugin {
           if (fs.existsSync(htmlFile)) {
             res.statusCode = 200;
             res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+              res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+            }
             res.end(fs.readFileSync(htmlFile, 'utf-8'));
             return;
           }

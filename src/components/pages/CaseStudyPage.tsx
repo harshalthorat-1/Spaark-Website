@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import type { ProjectCaseConfig, SpaarkCmsData } from '../../cms/cmsTypes';
+import { ResolvedVideo } from '../common/ResolvedMedia';
 import './SubPage.css';
 
 interface CaseStudyPageProps {
@@ -57,7 +58,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({
                 overflow: 'hidden',
               }}
             >
-              <video
+              <ResolvedVideo
                 src={caseStudy.videoSrc}
                 poster={caseStudy.posterSrc}
                 aria-label={caseStudy.posterAlt}

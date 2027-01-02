@@ -33,10 +33,66 @@ export interface PageMetaConfig {
   robots: 'index, follow' | 'noindex, follow';
 }
 
+export interface NavItemConfig {
+  id: string;
+  label: string;
+  target: string;
+  kind: 'section' | 'route' | 'external';
+  visible: boolean;
+}
+
+export interface BuildServiceConfig {
+  id: string;
+  num: string;
+  title: string;
+  description: string;
+  tags: string[];
+  badgeLabel: string;
+  videoSrc: string;
+  startSec: number;
+  inquiryType: string;
+  published: boolean;
+}
+
+export interface ProcessStepConfig {
+  num: string;
+  shortLabel: string;
+  title: string;
+  description: string;
+  tag: string;
+  accentBg: string;
+}
+
+export interface HomeContentConfig {
+  heroExploreLabel: string;
+  servicesEyebrow: string;
+  servicesHeadingPrefix: string;
+  servicesHeadingItalic: string;
+  servicesIntro: string;
+  workEyebrow: string;
+  workHeadingLine1: string;
+  workHeadingItalic: string;
+  workIntro: string;
+  processEyebrow: string;
+  processHeadingLine1: string;
+  processHeadingHighlight: string;
+  processLead: string;
+  aboutHeading: string;
+  aboutDescription: string;
+  aboutImagePath: string;
+  faqHeadingLine1: string;
+  faqHeadingHighlight: string;
+  faqIntro: string;
+  contactHeading: string;
+  contactSubtext: string;
+  contactSubmitLabel: string;
+}
+
 export interface ServicePageConfig {
   id: string;
   slug: string;
   path: string;
+  published?: boolean;
   title: string;
   tagline: string;
   metaTitle: string;
@@ -57,7 +113,7 @@ export interface ProjectCaseConfig {
   slug: string;
   path: string;
   title: string;
-  category: 'Video Editing' | 'Motion Graphics' | 'Content Design' | 'Shoot & Production';
+  category: string;
   orientation: 'vertical' | 'horizontal';
   format: string;
   summary: string;
@@ -141,9 +197,17 @@ export interface SpaarkCmsData {
     instagramHandle: string;
     instagramUrl: string;
     discordUrl: string;
+    linkedinUrl?: string;
+    joinFormUrl?: string;
+    headerCtaLabel?: string;
+    footerNote?: string;
     ogImagePath: string;
     ogImageAlt: string;
   };
+  navigation?: NavItemConfig[];
+  homeContent?: HomeContentConfig;
+  buildServices?: BuildServiceConfig[];
+  processSteps?: ProcessStepConfig[];
   pages: {
     home: PageMetaConfig;
     blogIndex: PageMetaConfig;

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { SpaarkScallopBadge } from './HuggoElements';
 import { MagneticButton } from './motion/MagneticButton';
+import { useCmsData } from '../cms/cmsStore';
 import './Header.css';
 
 export type NavSectionId = 'home' | 'services' | 'work' | 'about' | 'contact';
@@ -11,16 +12,22 @@ interface HeaderProps {
   onNavigate: (id: NavSectionId) => void;
 }
 
-const NAV_ITEMS: { id: NavSectionId; label: string; num: string }[] = [
-  { id: 'home', label: 'Home', num: '01' },
-  { id: 'services', label: 'Services', num: '02' },
-  { id: 'work', label: 'Work', num: '03' },
-  { id: 'about', label: 'About', num: '04' },
+const DEFAULT_NAV_ITEMS = [
+  { id: 'home', label: 'Home', target: 'home', kind: 'section' as const, visible: true },
+  { id: 'services', label: 'Services', target: 'services', kind: 'section' as const, visible: true },
+  { id: 'work', label: 'Work', target: 'work', kind: 'section' as const, visible: true },
+  { id: 'about', label: 'About', target: 'about', kind: 'section' as const, visible: true },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => {
+  const cms = useCmsData();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = (cms.navigation && cms.navigation.length > 0 ? cms.navigation : DEFAULT_NAV_ITEMS).filter(
+    (item) => item.visible !== false
+  );
+  const ctaLabel = cms.site.headerCtaLabel || "Let's Talk";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -64,15 +71,31 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
           </a>
 
           <nav className="site-header__nav" aria-label="Primary Navigation">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
+            {navItems.map((item) => {
+              const targetId = item.target as NavSectionId;
+              const isActive = item.kind === 'section' && activeSection === targetId;
+              const href =
+                item.kind === 'section'
+                  ? `#${item.target}`
+                  : item.target;
               return (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={href}
+                  target={item.kind === 'external' ? '_blank' : undefined}
+                  rel={item.kind === 'external' ? 'noopener noreferrer' : undefined}
                   className={`site-header__link ${isActive ? 'is-active' : ''}`}
                   aria-current={isActive ? 'page' : undefined}
-                  onClick={(e) => handleLinkClick(e, item.id)}
+                  onClick={(e) => {
+                    if (item.kind === 'section') {
+                      handleLinkClick(e, targetId);
+                    } else if (item.kind === 'route') {
+                      e.preventDefault();
+                      setMobileOpen(false);
+                      window.history.pushState({}, '', item.target);
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                    }
+                  }}
                 >
                   {item.label}
                 </a>
@@ -91,7 +114,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
                 onNavigate('contact');
               }}
             >
-              <span>Let&apos;s Talk</span>
+              <span>{ctaLabel}</span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </MagneticButton>
 
@@ -129,21 +152,36 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
         </div>
 
         <ul className="mobile-nav__links">
-          {NAV_ITEMS.map((item, idx) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={`mobile-nav__link ${activeSection === item.id ? 'is-active' : ''}`}
-                style={{ transitionDelay: mobileOpen ? `${90 + idx * 50}ms` : '0ms' }}
-                onClick={(e) => handleLinkClick(e, item.id)}
-              >
-                <span>{item.label}</span>
-                <span className="mono-label" style={{ opacity: 0.72 }}>
-                  {item.num}
-                </span>
-              </a>
-            </li>
-          ))}
+          {navItems.map((item, idx) => {
+            const targetId = item.target as NavSectionId;
+            const isActive = item.kind === 'section' && activeSection === targetId;
+            return (
+              <li key={item.id}>
+                <a
+                  href={item.kind === 'section' ? `#${item.target}` : item.target}
+                  target={item.kind === 'external' ? '_blank' : undefined}
+                  rel={item.kind === 'external' ? 'noopener noreferrer' : undefined}
+                  className={`mobile-nav__link ${isActive ? 'is-active' : ''}`}
+                  style={{ transitionDelay: mobileOpen ? `${90 + idx * 50}ms` : '0ms' }}
+                  onClick={(e) => {
+                    if (item.kind === 'section') {
+                      handleLinkClick(e, targetId);
+                    } else if (item.kind === 'route') {
+                      e.preventDefault();
+                      setMobileOpen(false);
+                      window.history.pushState({}, '', item.target);
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                    }
+                  }}
+                >
+                  <span>{item.label}</span>
+                  <span className="mono-label" style={{ opacity: 0.72 }}>
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="mobile-nav__meta">
@@ -156,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
               onNavigate('contact');
             }}
           >
-            <span>Let&apos;s Talk</span>
+            <span>{ctaLabel}</span>
             <ArrowUpRight size={17} aria-hidden="true" />
           </button>
           <div
@@ -169,7 +207,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
               gap: '8px',
             }}
           >
-            <span>sparkagency.in@gmail.com</span>
+            <span>{cms.site.email}</span>
             <span>@spaark.agcy</span>
           </div>
         </div>

@@ -20,7 +20,8 @@ import { BlogListPage } from './components/pages/BlogListPage';
 import { BlogPostPage } from './components/pages/BlogPostPage';
 import { FaqPage } from './components/pages/FaqPage';
 import { NotFoundPage } from './components/pages/NotFoundPage';
-import { useCmsData } from './cms/cmsStore';
+import { AdminPage } from './components/pages/AdminPage';
+import { hydrateRemoteCms, useCmsData } from './cms/cmsStore';
 import type { PortfolioProject } from './data/projects';
 import {
   normalizePathname,
@@ -77,6 +78,11 @@ export function App({ initialPath }: { initialPath?: string }) {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, [pathname, cms.redirects]);
+
+  // Hydrate live CMS state from Vercel /api/cms when configured
+  useEffect(() => {
+    void hydrateRemoteCms();
+  }, []);
 
   const route = useMemo(() => resolveRouteMeta(pathname, cms), [pathname, cms]);
 
@@ -196,6 +202,15 @@ export function App({ initialPath }: { initialPath?: string }) {
     setPreselectedService(serviceTitle);
     scrollToSection('contact');
   };
+
+  if (route.kind === 'admin') {
+    return (
+      <>
+        <SeoHead route={route} />
+        <AdminPage cms={cms} onNavigatePath={navigatePath} />
+      </>
+    );
+  }
 
   return (
     <>

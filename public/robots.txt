@@ -1,5 +1,6 @@
 # Configurable crawler rules for SPAARK Creative & Motion Studio
 User-agent: *
 Allow: /
+Disallow: /admin
 
 Sitemap: https://spaarkin.vercel.app/sitemap.xml

@@ -10,23 +10,21 @@ import {
 } from 'lucide-react';
 import { ScrollReveal } from './motion/ScrollReveal';
 import { MagneticButton } from './motion/MagneticButton';
+import { useCmsData } from '../cms/cmsStore';
 import './HowWeWorkSection.css';
 
 interface HowWeWorkSectionProps {
   onContactClick: () => void;
 }
 
-interface ProcessStepItem {
-  num: string;
-  shortLabel: string;
-  title: string;
-  description: string;
-  tag: string;
-  accentBg: string;
-  icon: React.ReactNode;
-}
+const STEP_ICONS = [
+  <UploadCloud key="01" size={22} aria-hidden="true" />,
+  <ScanSearch key="02" size={22} aria-hidden="true" />,
+  <Wand2 key="03" size={22} aria-hidden="true" />,
+  <SmilePlus key="04" size={22} aria-hidden="true" />,
+];
 
-const WORKFLOW_STEPS: ProcessStepItem[] = [
+const DEFAULT_STEPS = [
   {
     num: '01',
     shortLabel: 'Raw Data',
@@ -35,7 +33,6 @@ const WORKFLOW_STEPS: ProcessStepItem[] = [
       'You drop your unedited clips, product shots, reference links, or a quick voice note via Google Drive, Frame.io, or WhatsApp.',
     tag: 'Raw clips · Brief',
     accentBg: 'var(--ht-paper)',
-    icon: <UploadCloud size={22} aria-hidden="true" />,
   },
   {
     num: '02',
@@ -45,7 +42,6 @@ const WORKFLOW_STEPS: ProcessStepItem[] = [
       'We review every frame, pick the strongest moments, structure the opening 3 seconds, and lock tight pacing before polishing.',
     tag: 'Storyline · Hook cut',
     accentBg: 'var(--ht-yellow)',
-    icon: <ScanSearch size={22} aria-hidden="true" />,
   },
   {
     num: '03',
@@ -55,7 +51,6 @@ const WORKFLOW_STEPS: ProcessStepItem[] = [
       'Our Pune crew layers seamless cuts, custom 2D motion graphics, crisp captions, rich color grading, and punchy SFX.',
     tag: 'Motion · Color · SFX',
     accentBg: 'var(--ht-blush)',
-    icon: <Wand2 size={22} aria-hidden="true" />,
   },
   {
     num: '04',
@@ -65,12 +60,20 @@ const WORKFLOW_STEPS: ProcessStepItem[] = [
       'We send a clean review link, dial in any tweaks fast, and deliver crisp 9:16 Reels or 16:9 exports ready to publish.',
     tag: 'Fast review · Final master',
     accentBg: 'var(--ht-sky)',
-    icon: <SmilePlus size={22} aria-hidden="true" />,
   },
 ];
 
 export const HowWeWorkSection: React.FC<HowWeWorkSectionProps> = ({ onContactClick }) => {
+  const cms = useCmsData();
   const [activeStep, setActiveStep] = useState(0);
+
+  const hc = cms.homeContent;
+  const workflowSteps = (cms.processSteps && cms.processSteps.length > 0 ? cms.processSteps : DEFAULT_STEPS).map(
+    (step, idx) => ({
+      ...step,
+      icon: STEP_ICONS[idx % STEP_ICONS.length],
+    })
+  );
 
   return (
     <section
@@ -84,27 +87,31 @@ export const HowWeWorkSection: React.FC<HowWeWorkSectionProps> = ({ onContactCli
             <ScrollReveal>
               <span className="section-eyebrow">
                 <Clapperboard size={13} aria-hidden="true" />
-                How We Work
+                {hc?.processEyebrow || 'How We Work'}
               </span>
             </ScrollReveal>
 
             <ScrollReveal delayMs={70}>
               <h2 id="process-heading" className="process-section__heading">
-                How Work <span className="process-section__heading-cream">Gets Done.</span>
+                {hc?.processHeadingLine1 || 'How Work'}{' '}
+                <span className="process-section__heading-cream">
+                  {hc?.processHeadingHighlight || 'Gets Done.'}
+                </span>
               </h2>
             </ScrollReveal>
           </div>
 
           <ScrollReveal delayMs={130}>
             <p className="process-section__lead">
-              Simple, zero-headache workflow from messy raw clips to scroll-stopping finished edits — without chasing updates.
+              {hc?.processLead ||
+                'Simple, zero-headache workflow from messy raw clips to scroll-stopping finished edits — without chasing updates.'}
             </p>
           </ScrollReveal>
         </div>
 
         {/* Interactive pipeline strip */}
         <div className="process-pipeline" aria-label="Workflow summary steps">
-          {WORKFLOW_STEPS.map((step, index) => (
+          {workflowSteps.map((step, index) => (
             <React.Fragment key={step.num}>
               <button
                 type="button"
@@ -115,7 +122,7 @@ export const HowWeWorkSection: React.FC<HowWeWorkSectionProps> = ({ onContactCli
                 <span className="mono-label process-pipeline__num">{step.num}</span>
                 <span>{step.shortLabel}</span>
               </button>
-              {index < WORKFLOW_STEPS.length - 1 && (
+              {index < workflowSteps.length - 1 && (
                 <ArrowRight size={16} className="process-pipeline__arrow" aria-hidden="true" />
               )}
             </React.Fragment>
@@ -124,7 +131,7 @@ export const HowWeWorkSection: React.FC<HowWeWorkSectionProps> = ({ onContactCli
 
         {/* 4 Step Cards */}
         <ol className="process-grid">
-          {WORKFLOW_STEPS.map((step, index) => {
+          {workflowSteps.map((step, index) => {
             const isHighlighted = activeStep === index;
             return (
               <li

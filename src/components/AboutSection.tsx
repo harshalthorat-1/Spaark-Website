@@ -4,6 +4,8 @@ import { ScrollReveal } from './motion/ScrollReveal';
 import { MagneticButton } from './motion/MagneticButton';
 import { ensureGsapPlugins, prefersReducedMotion } from './motion/gsapSetup';
 import { TornTape } from './HuggoElements';
+import { useCmsData } from '../cms/cmsStore';
+import { ResolvedImg } from './common/ResolvedMedia';
 import './AboutSection.css';
 
 interface AboutSectionProps {
@@ -11,17 +13,23 @@ interface AboutSectionProps {
   teamPhotoAlt?: string;
 }
 
-const CREW_MEMBERS = [
-  { name: 'Harshal', handle: '@harshalt_11', url: 'https://www.instagram.com/harshalt_11/' },
-  { name: 'Shubham', handle: '@_shubham_3738', url: 'https://www.instagram.com/_shubham_3738/' },
-  { name: 'Tejas', handle: '@k_tejas_dabhade', url: 'https://www.instagram.com/k_tejas_dabhade/' },
-];
-
 export const AboutSection: React.FC<AboutSectionProps> = ({
   onContactClick,
-  teamPhotoAlt = 'Cartoon illustration of the three-member SPAARK creative team taking a selfie',
+  teamPhotoAlt,
 }) => {
+  const cms = useCmsData();
   const sectionRef = useRef<HTMLElement>(null);
+  const crewMembers = cms.crew;
+  const hc = cms.homeContent;
+  const aboutLines = (hc?.aboutHeading || 'Small team.\nBig creative\nenergy.').split('\n');
+  const aboutDesc =
+    hc?.aboutDescription ||
+    'SPAARK is an independent creative studio based in Pune, Maharashtra — helping brands and creators communicate through thoughtful visuals, motion and storytelling.';
+  const teamImg = hc?.aboutImagePath || '/images/spaark-team.png';
+  const resolvedAlt =
+    teamPhotoAlt ||
+    cms.mediaAlts.teamPhotoAlt ||
+    'Cartoon illustration of the three-member SPAARK creative team taking a selfie';
 
   useEffect(() => {
     const root = sectionRef.current;
@@ -83,22 +91,23 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 style={{ backgroundColor: 'var(--ht-paper)', color: 'var(--ht-ink)' }}
               >
                 <MapPin size={13} aria-hidden="true" />
-                Pune, Maharashtra
+                {cms.site.city}, {cms.site.region}
               </span>
             </div>
           </ScrollReveal>
 
           <h2 id="about-heading" className="about__heading">
-            Small team.
-            <br />
-            Big creative
-            <br />
-            energy.
+            {aboutLines.map((line, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && <br />}
+                {line}
+              </React.Fragment>
+            ))}
           </h2>
 
           <ScrollReveal delayMs={120}>
             <p className="about__desc">
-              SPAARK is an independent creative studio based in Pune, Maharashtra — helping brands and creators communicate through thoughtful visuals, motion and storytelling.
+              {aboutDesc}
             </p>
           </ScrollReveal>
 
@@ -108,20 +117,25 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 Meet the Crew on Instagram
               </span>
               <div className="about__crew-list">
-                {CREW_MEMBERS.map((member) => (
-                  <a
-                    key={member.name}
-                    href={member.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="crew-pill"
-                    data-cursor="VIEW"
-                  >
-                    <span className="crew-pill__name">{member.name}</span>
-                    <span className="crew-pill__handle">{member.handle}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                ))}
+                {crewMembers.map((member) => {
+                  const handle = member.instagram
+                    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '@')
+                    .replace(/\/+$/, '');
+                  return (
+                    <a
+                      key={member.name}
+                      href={member.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="crew-pill"
+                      data-cursor="VIEW"
+                    >
+                      <span className="crew-pill__name">{member.name}</span>
+                      <span className="crew-pill__handle">{handle}</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </ScrollReveal>
@@ -161,7 +175,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
         <div className="about__collage">
           <div className="about-seal" aria-hidden="true">
             <span>Crew</span>
-            <b>3</b>
+            <b>{crewMembers.length}</b>
             <span>minds</span>
           </div>
 
@@ -174,9 +188,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               <TornTape kind="masking" x="86%" y="98%" w="98px" r={22} peel />
 
               <div className="team-frame__img-wrap">
-                <img
-                  src="/images/spaark-team.png"
-                  alt={teamPhotoAlt}
+                <ResolvedImg
+                  src={teamImg}
+                  alt={resolvedAlt}
                   loading="lazy"
                   decoding="async"
                   className="team-frame__img"

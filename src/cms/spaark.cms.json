@@ -15,9 +15,151 @@
     "instagramHandle": "@spaark.agcy",
     "instagramUrl": "https://www.instagram.com/spaark.agcy/",
     "discordUrl": "https://discord.gg/bXrQeCGx4",
+    "linkedinUrl": "",
+    "joinFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfqxh9ruuLcfazd7EEQU3vzxmif_waJOnVev25BStW3f2H9Kw/viewform",
+    "headerCtaLabel": "Let's Talk",
+    "footerNote": "Pune, Maharashtra · India — Video editing, motion design, content strategy, and creative shoots.",
     "ogImagePath": "/images/spaark-team.png",
     "ogImageAlt": "Illustration of the three-person SPAARK creative studio crew in Pune"
   },
+  "navigation": [
+    { "id": "home", "label": "Home", "target": "home", "kind": "section", "visible": true },
+    { "id": "services", "label": "Services", "target": "services", "kind": "section", "visible": true },
+    { "id": "work", "label": "Work", "target": "work", "kind": "section", "visible": true },
+    { "id": "about", "label": "About", "target": "about", "kind": "section", "visible": true }
+  ],
+  "homeContent": {
+    "heroExploreLabel": "Explore Our Work",
+    "servicesEyebrow": "SERVICES",
+    "servicesHeadingPrefix": "What we",
+    "servicesHeadingItalic": "build",
+    "servicesIntro": "One studio from raw footage to final export. Pick a single service or hand us the whole pipeline.",
+    "workEyebrow": "01 WORK",
+    "workHeadingLine1": "Selected",
+    "workHeadingItalic": "cuts",
+    "workIntro": "Real client & studio cuts on a moving edit timeline — hover any clip to hear its mix, or click to inspect the breakdown.",
+    "processEyebrow": "How We Work",
+    "processHeadingLine1": "How Work",
+    "processHeadingHighlight": "Gets Done.",
+    "processLead": "Simple, zero-headache workflow from messy raw clips to scroll-stopping finished edits — without chasing updates.",
+    "aboutHeading": "Small team.\nBig creative\nenergy.",
+    "aboutDescription": "SPAARK is an independent creative studio based in Pune, Maharashtra — helping brands and creators communicate through thoughtful visuals, motion and storytelling.",
+    "aboutImagePath": "/images/spaark-team.png",
+    "faqHeadingLine1": "Got Questions?",
+    "faqHeadingHighlight": "Clear.",
+    "faqIntro": "Hover over any question to reveal its answer immediately — or browse our complete categorized FAQ directory.",
+    "contactHeading": "Have an idea?\nLet's make it happen.",
+    "contactSubtext": "Tell us what you're working on. We'll help bring it to life.",
+    "contactSubmitLabel": "Send via WhatsApp"
+  },
+  "buildServices": [
+    {
+      "id": "reels-shorts",
+      "num": "01",
+      "title": "Reels & Shorts",
+      "description": "Hook-first framing, cuts on the beat, captions that carry the story — made for Instagram, YouTube Shorts and ads.",
+      "tags": ["INSTAGRAM", "SHORTS", "ADS"],
+      "badgeLabel": "9:16 REEL · 0:35",
+      "videoSrc": "/work/vertical/beep-1.mp4",
+      "startSec": 1,
+      "inquiryType": "Video Editing",
+      "published": true
+    },
+    {
+      "id": "colour-grading",
+      "num": "02",
+      "title": "Colour grading",
+      "description": "Custom LUTs and shot-by-shot grading that make food, skin and products look their best on a phone screen.",
+      "tags": ["CUSTOM LUTS", "FOOD", "SKIN TONES"],
+      "badgeLabel": "GRADE · STUDIO LUT",
+      "videoSrc": "/work/horizontal/pizza-v4.mp4",
+      "startSec": 2,
+      "inquiryType": "Shoot & Production",
+      "published": true
+    },
+    {
+      "id": "motion-graphics",
+      "num": "03",
+      "title": "Motion graphics",
+      "description": "Kinetic type, data visuals, UI animations and logo reveals that explain fast and look expensive.",
+      "tags": ["KINETIC TYPE", "DATA VIZ", "LOGOS"],
+      "badgeLabel": "2D MOTION · 60FPS",
+      "videoSrc": "/work/vertical/mateya-intro.mp4",
+      "startSec": 0.5,
+      "inquiryType": "Motion Graphics",
+      "published": true
+    },
+    {
+      "id": "ads-launch-films",
+      "num": "04",
+      "title": "Ads & launch films",
+      "description": "Product ads, teasers and brand films with a hook in second one, a story arc and a clear call to action.",
+      "tags": ["PRODUCT ADS", "TEASERS", "BRAND FILMS"],
+      "badgeLabel": "LAUNCH CUT · FILM",
+      "videoSrc": "/work/horizontal/saas-animation.mp4",
+      "startSec": 3,
+      "inquiryType": "Video Editing",
+      "published": true
+    },
+    {
+      "id": "captions-sound",
+      "num": "05",
+      "title": "Captions & sound",
+      "description": "Word-by-word captions in English, हिंदी, मराठी, తెలుగు and বাংলা, sound effects, music sync and a clean final mix.",
+      "tags": ["SUBTITLES", "SFX", "MIX"],
+      "badgeLabel": "SFX · BEAT SYNC",
+      "videoSrc": "/work/vertical/beep-2.mp4",
+      "startSec": 2.5,
+      "inquiryType": "Content Design",
+      "published": true
+    },
+    {
+      "id": "cutdowns-reformats",
+      "num": "06",
+      "title": "Cut-downs & reformats",
+      "description": "One edit, every placement: 9:16, 4:5, 1:1 and 16:9 versions with each platform's safe zones respected.",
+      "tags": ["REFORMATS", "SAFE ZONES", "DELIVERY"],
+      "badgeLabel": "9:16 · 4:5 · 16:9",
+      "videoSrc": "/work/vertical/beep-1.mp4",
+      "startSec": 18,
+      "inquiryType": "Full Creative Campaign",
+      "published": true
+    }
+  ],
+  "processSteps": [
+    {
+      "num": "01",
+      "shortLabel": "Raw Data",
+      "title": "Client Sends Raw Footage",
+      "description": "You drop your unedited clips, product shots, reference links, or a quick voice note via Google Drive, Frame.io, or WhatsApp.",
+      "tag": "Raw clips · Brief",
+      "accentBg": "var(--ht-paper)"
+    },
+    {
+      "num": "02",
+      "shortLabel": "Analyze",
+      "title": "We Watch, Analyze & Cut Hooks",
+      "description": "We review every frame, pick the strongest moments, structure the opening 3 seconds, and lock tight pacing before polishing.",
+      "tag": "Storyline · Hook cut",
+      "accentBg": "var(--ht-yellow)"
+    },
+    {
+      "num": "03",
+      "shortLabel": "Edit & Make Nice",
+      "title": "Edit, Motion & Sound Polish",
+      "description": "Our Pune crew layers seamless cuts, custom 2D motion graphics, crisp captions, rich color grading, and punchy SFX.",
+      "tag": "Motion · Color · SFX",
+      "accentBg": "var(--ht-blush)"
+    },
+    {
+      "num": "04",
+      "shortLabel": "Share & Happy",
+      "title": "Share Cut & Client Happy",
+      "description": "We send a clean review link, dial in any tweaks fast, and deliver crisp 9:16 Reels or 16:9 exports ready to publish.",
+      "tag": "Fast review · Final master",
+      "accentBg": "var(--ht-sky)"
+    }
+  ],
   "pages": {
     "home": {
       "metaTitle": "SPAARK — Pune Creative, Video Editing & Motion Studio",
@@ -40,7 +182,7 @@
   },
   "robots": {
     "allow": ["/"],
-    "disallow": [],
+    "disallow": ["/admin"],
     "includeSitemap": true,
     "extraNotes": "Configurable crawler rules for SPAARK Creative & Motion Studio"
   },

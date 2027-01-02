@@ -21,7 +21,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   const relatedCases: ProjectCaseConfig[] = cms.projects.filter((c) =>
     service.relatedCaseSlugs.includes(c.slug)
   );
-  const otherServices = cms.services.filter((s) => s.slug !== service.slug);
+  const otherServices = cms.services.filter(
+    (s) => s.published !== false && s.slug !== service.slug
+  );
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();

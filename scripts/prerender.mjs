@@ -23,7 +23,7 @@ async function prerender() {
     const { SITE_URL, getAllIndexablePaths } = await vite.ssrLoadModule('/src/seo/siteConfig.ts');
 
     const indexable = getAllIndexablePaths(DEFAULT_CMS_DATA);
-    const routesToRender = [...indexable, '/404'];
+    const routesToRender = [...indexable, '/404', '/admin'];
 
     for (const routePath of routesToRender) {
       const { appHtml, headTags } = renderRoute(routePath);

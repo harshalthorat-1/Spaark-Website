@@ -1,7 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Film } from 'lucide-react';
 import { ScrollReveal } from './motion/ScrollReveal';
 import { ensureGsapPlugins, prefersReducedMotion } from './motion/gsapSetup';
+import { useCmsData } from '../cms/cmsStore';
+import type { BuildServiceConfig } from '../cms/cmsTypes';
+import { ResolvedVideo } from './common/ResolvedMedia';
 import './ServicesSection.css';
 
 interface BuildServiceItem {
@@ -94,6 +97,23 @@ const BUILD_SERVICES: BuildServiceItem[] = [
 export const ServicesSection: React.FC<{ onInquireService?: (serviceTitle: string) => void }> = ({
   onInquireService,
 }) => {
+  const cms = useCmsData();
+  const buildServices: BuildServiceConfig[] = useMemo(() => {
+    const src =
+      cms.buildServices && cms.buildServices.length > 0
+        ? cms.buildServices
+        : BUILD_SERVICES.map((s) => ({ ...s, published: true }));
+    return src.filter((s) => s.published !== false);
+  }, [cms.buildServices]);
+
+  const hc = cms.homeContent;
+  const eyebrowText = hc?.servicesEyebrow || 'SERVICES';
+  const headingPrefix = hc?.servicesHeadingPrefix || 'What we';
+  const headingItalic = hc?.servicesHeadingItalic || 'build';
+  const introText =
+    hc?.servicesIntro ||
+    'One studio from raw footage to final export. Pick a single service or hand us the whole pipeline.';
+
   const listWrapRef = useRef<HTMLDivElement>(null);
   const floatCardRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
@@ -148,7 +168,7 @@ export const ServicesSection: React.FC<{ onInquireService?: (serviceTitle: strin
     videoRefs.current.forEach((vid, idx) => {
       if (!vid) return;
       if (idx === hoveredIdx) {
-        const targetStart = BUILD_SERVICES[idx]?.startSec ?? 0;
+        const targetStart = buildServices[idx]?.startSec ?? 0;
         if (!seededRef.current[idx] && targetStart > 0 && vid.readyState >= 1) {
           vid.currentTime = targetStart;
           seededRef.current[idx] = true;
@@ -159,7 +179,7 @@ export const ServicesSection: React.FC<{ onInquireService?: (serviceTitle: strin
         vid.pause();
       }
     });
-  }, [hoveredIdx]);
+  }, [hoveredIdx, buildServices]);
 
   const movePreviewToCursor = (clientX: number, clientY: number) => {
     const wrap = listWrapRef.current;
@@ -212,7 +232,7 @@ export const ServicesSection: React.FC<{ onInquireService?: (serviceTitle: strin
     quickRotRef.current?.(0);
   };
 
-  const handleRowClick = (svc: BuildServiceItem, idx: number) => {
+  const handleRowClick = (svc: BuildServiceConfig, idx: number) => {
     if (!canHoverPointer || isCompact) {
       setExpandedMobileIdx((prev) => (prev === idx ? null : idx));
       return;
@@ -220,7 +240,7 @@ export const ServicesSection: React.FC<{ onInquireService?: (serviceTitle: strin
     onInquireService?.(svc.inquiryType);
   };
 
-  const activeHoverService = hoveredIdx !== null ? BUILD_SERVICES[hoveredIdx] : null;
+  const activeHoverService = hoveredIdx !== null ? buildServices[hoveredIdx] : null;
 
   return (
     <section id="services" className="services" aria-labelledby="services-heading">
@@ -231,17 +251,17 @@ export const ServicesSection: React.FC<{ onInquireService?: (serviceTitle: strin
             <ScrollReveal>
               <span className="services__eyebrow">
                 <span className="services__eyebrow-num">02</span>
-                <span>SERVICES</span>
+                <span>{eyebrowText}</span>
               </span>
             </ScrollReveal>
             <h2 id="services-heading" className="services__heading">
-              What we <em>build</em>
+              {headingPrefix} <em>{headingItalic}</em>
             </h2>
           </div>
 
           <ScrollReveal delayMs={100}>
             <p className="services__intro">
-              One studio from raw footage to final export. Pick a single service or hand us the whole pipeline.
+              {introText}
             </p>
           </ScrollReveal>
         </div>
@@ -253,7 +273,7 @@ export const ServicesSection: React.FC<{ onInquireService?: (serviceTitle: strin
           onMouseLeave={() => setHoveredIdx(null)}
         >
           <div className="services__rows" role="list" aria-label="SPAARK Capabilities">
-            {BUILD_SERVICES.map((svc, idx) => {
+            {buildServices.map((svc, idx) => {
               const isHovered = hoveredIdx === idx;
               const isMobileOpen = expandedMobileIdx === idx;
 
@@ -289,7 +309,7 @@ export const ServicesSection: React.FC<{ onInquireService?: (serviceTitle: strin
                     }}
                     onClick={() => handleRowClick(svc, idx)}
                   >
-                    <span className="service-row__num">{svc.num}</span>
+                    <span className="service-row__num">{String(idx + 1).padStart(2, '0')}</span>
 
                     <h3 className="service-row__title">{svc.title}</h3>
 
@@ -318,7 +338,7 @@ export const ServicesSection: React.FC<{ onInquireService?: (serviceTitle: strin
                   <div className="service-row__mobile-panel">
                     <div className="service-row__mobile-inner">
                       <div className="service-row__mobile-reel">
-                        <video
+                        <ResolvedVideo
                           src={svc.videoSrc}
                           autoPlay={isMobileOpen}
                           loop
@@ -358,8 +378,8 @@ export const ServicesSection: React.FC<{ onInquireService?: (serviceTitle: strin
             className={`services__float-reel${hoveredIdx !== null ? ' is-visible' : ''}`}
             aria-hidden="true"
           >
-            {BUILD_SERVICES.map((svc, idx) => (
-              <video
+            {buildServices.map((svc, idx) => (
+              <ResolvedVideo
                 key={svc.id}
                 ref={(el) => {
                   videoRefs.current[idx] = el;

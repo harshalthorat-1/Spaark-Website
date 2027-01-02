@@ -41,7 +41,7 @@ export function normalizePathname(raw: string): string {
 }
 
 export interface ResolvedRoute {
-  kind: 'home' | 'service' | 'case-study' | 'blog-index' | 'blog-post' | 'faq' | 'not-found';
+  kind: 'home' | 'service' | 'case-study' | 'blog-index' | 'blog-post' | 'faq' | 'admin' | 'not-found';
   path: string;
   statusCode: 200 | 404;
   title: string;
@@ -98,7 +98,9 @@ function buildOrganizationNodes(cms: SpaarkCmsData, siteUrl: string): Record<str
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: `${cms.site.brandName} Creative & Motion Services`,
-      itemListElement: cms.services.map((svc, index) => ({
+      itemListElement: cms.services
+        .filter((svc) => svc.published !== false)
+        .map((svc, index) => ({
         '@type': 'Offer',
         position: index + 1,
         itemOffered: {
@@ -202,7 +204,9 @@ export function resolveRouteMeta(
     };
   }
 
-  const service = cms.services.find((s) => normalizePathname(s.path) === path);
+  const service = cms.services.find(
+    (s) => s.published !== false && normalizePathname(s.path) === path
+  );
   if (service) {
     const canonical = `${siteUrl}${service.canonicalPath || service.path}`;
     return {
@@ -387,6 +391,22 @@ export function resolveRouteMeta(
     };
   }
 
+  if (path === '/admin') {
+    return {
+      kind: 'admin',
+      path: '/admin',
+      statusCode: 200,
+      title: 'SPAARK Studio Admin',
+      description: 'Private content management dashboard for SPAARK Creative & Motion Studio.',
+      canonicalUrl: `${siteUrl}/admin`,
+      robots: 'noindex, nofollow',
+      ogType: 'website',
+      ogImage,
+      ogImageAlt: cms.site.ogImageAlt,
+      jsonLd: [],
+    };
+  }
+
   return {
     kind: 'not-found',
     path,
@@ -405,7 +425,7 @@ export function resolveRouteMeta(
 export function getAllIndexablePaths(cms: SpaarkCmsData = DEFAULT_CMS_DATA): string[] {
   return [
     '/',
-    ...cms.services.map((s) => s.path),
+    ...cms.services.filter((s) => s.published !== false).map((s) => s.path),
     ...cms.projects.map((c) => c.path),
     '/blog',
     ...cms.blogs.map((b) => b.path),

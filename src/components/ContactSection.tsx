@@ -8,6 +8,7 @@ import {
 import { MaskedReveal } from './motion/TextReveal';
 import { ScrollReveal } from './motion/ScrollReveal';
 import { MagneticButton } from './motion/MagneticButton';
+import { useCmsData } from '../cms/cmsStore';
 import './ContactSection.css';
 
 interface ContactSectionProps {
@@ -40,6 +41,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   selectedProjectType,
   onProjectTypeChange,
 }) => {
+  const cms = useCmsData();
+  const hc = cms.homeContent;
+  const headingLines = (hc?.contactHeading || "Have an idea?\nLet's make\nit happen.").split('\n');
+  const subtext =
+    hc?.contactSubtext ||
+    "Tell us what you're working on in Pune or anywhere in the world — we'll help bring it to life.";
+
   const [values, setValues] = useState<FormValues>({
     name: '',
     email: '',
@@ -66,7 +74,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     return next;
   };
 
-  const WHATSAPP_NUMBER = '918767505476';
+  const whatsappDigits = cms.site.whatsapp.replace(/[^\d]/g, '') || '918767505476';
 
   const buildWhatsAppUrl = (data: FormValues, projectType: string) => {
     const lines = [
@@ -77,7 +85,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       `Project Type: ${projectType}`,
       `Brief: ${data.message.trim()}`,
     ];
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    return `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -124,17 +132,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
             <MaskedReveal delayMs={80}>
               <h2 id="contact-heading" className="contact-section__heading">
-                Have an idea?
-                <br />
-                Let&apos;s make
-                <br />
-                it happen.
+                {headingLines.map((line, i) => (
+                  <React.Fragment key={i}>
+                    {i > 0 && <br />}
+                    {line}
+                  </React.Fragment>
+                ))}
               </h2>
             </MaskedReveal>
 
             <ScrollReveal delayMs={140}>
               <p className="contact-section__lead">
-                Tell us what you&apos;re working on in Pune or anywhere in the world — we&apos;ll help bring it to life.
+                {subtext}
               </p>
             </ScrollReveal>
           </div>
@@ -160,10 +169,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </strong>{' '}
                     inquiry is validated and ready. You can also reach us directly at{' '}
                     <a
-                      href="mailto:sparkagency.in@gmail.com"
+                      href={`mailto:${cms.site.email}`}
                       style={{ textDecoration: 'underline', fontWeight: 700 }}
                     >
-                      sparkagency.in@gmail.com
+                      {cms.site.email}
                     </a>
                     .
                   </p>
@@ -182,7 +191,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       className="mono-label"
                       style={{ textDecoration: 'underline', fontSize: '11.5px' }}
                     >
-                      Open WhatsApp (+91 8767505476) ↗
+                      Open WhatsApp ({cms.site.whatsapp}) ↗
                     </a>
                   </div>
                 </div>

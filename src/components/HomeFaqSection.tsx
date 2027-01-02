@@ -3,6 +3,7 @@ import { ArrowUpRight, HelpCircle, Plus } from 'lucide-react';
 import type { FaqItem } from '../cms/cmsTypes';
 import { ScrollReveal } from './motion/ScrollReveal';
 import { MagneticButton } from './motion/MagneticButton';
+import { useCmsData } from '../cms/cmsStore';
 import './HomeFaqSection.css';
 
 interface HomeFaqSectionProps {
@@ -16,6 +17,8 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({
   onContactClick,
   onOpenFullFaq,
 }) => {
+  const cms = useCmsData();
+  const hc = cms.homeContent;
   const featured = faqs.filter((item) => item.featuredOnHome);
   const visibleFaqs = (featured.length > 0 ? featured : faqs).slice(0, 5);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -33,15 +36,16 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({
 
           <ScrollReveal delayMs={60}>
             <h2 id="home-faq-heading" className="home-faq__heading">
-              Got Questions?
+              {hc?.faqHeadingLine1 || 'Got Questions?'}
               <br />
-              We Kept It <span className="home-faq__accent">Clear.</span>
+              We Kept It <span className="home-faq__accent">{hc?.faqHeadingHighlight || 'Clear.'}</span>
             </h2>
           </ScrollReveal>
 
           <ScrollReveal delayMs={120}>
             <p className="home-faq__desc">
-              Hover over any question to reveal its answer immediately — or browse our complete categorized FAQ directory.
+              {hc?.faqIntro ||
+                'Hover over any question to reveal its answer immediately — or browse our complete categorized FAQ directory.'}
             </p>
           </ScrollReveal>
 

@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpRight, BriefcaseBusiness } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import type { NavSectionId } from './Header';
 import type { MediaAltConfig } from '../cms/cmsTypes';
+import { useCmsData } from '../cms/cmsStore';
 import './ReactiveFooter.css';
 
 interface ReactiveFooterProps {
@@ -34,30 +35,6 @@ const TOKEN_PALETTES = [
 ];
 
 const GLYPHS: TokenBody['glyph'][] = ['smile', 'wink', 'sparkle', 'grin', 'play'];
-
-const SOCIAL_CHANNELS = [
-  {
-    id: 'discord',
-    name: 'Discord',
-    icon: '/icons/discord-3d.png',
-    url: 'https://discord.gg/bXrQeCGx4',
-    hint: 'discord.gg/bXrQeCGx4',
-  },
-  {
-    id: 'instagram',
-    name: 'Instagram',
-    icon: '/icons/instagram-3d.png',
-    url: 'https://www.instagram.com/spaark.agcy/',
-    hint: '@spaark.agcy',
-  },
-  {
-    id: 'linkedin',
-    name: 'LinkedIn',
-    icon: '/icons/linkedin-3d.png',
-    url: '',
-    hint: '[SPAARK LinkedIn URL]',
-  },
-];
 
 const COPYRIGHT_YEAR = 2026;
 
@@ -157,6 +134,36 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({
   onNavigatePath,
   mediaAlts,
 }) => {
+  const cms = useCmsData();
+  const socialChannels = [
+    {
+      id: 'discord',
+      name: 'Discord',
+      icon: '/icons/discord-3d.png',
+      url: cms.site.discordUrl,
+      hint: cms.site.discordUrl.replace(/^https?:\/\//i, ''),
+    },
+    {
+      id: 'instagram',
+      name: 'Instagram',
+      icon: '/icons/instagram-3d.png',
+      url: cms.site.instagramUrl,
+      hint: cms.site.instagramHandle || '@spaark.agcy',
+    },
+    {
+      id: 'linkedin',
+      name: 'LinkedIn',
+      icon: '/icons/linkedin-3d.png',
+      url: cms.site.linkedinUrl || '',
+      hint: cms.site.linkedinUrl ? cms.site.linkedinUrl.replace(/^https?:\/\//i, '') : '[SPAARK LinkedIn URL]',
+    },
+  ];
+  const joinUrl =
+    cms.site.joinFormUrl ||
+    'https://docs.google.com/forms/d/e/1FAIpQLSfqxh9ruuLcfazd7EEQU3vzxmif_waJOnVev25BStW3f2H9Kw/viewform';
+  const alts = mediaAlts ?? cms.mediaAlts;
+  const firstPublishedService = cms.services.find((s) => s.published !== false);
+
   const handleSubpageLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (!onNavigatePath) return;
     e.preventDefault();
@@ -436,25 +443,25 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({
                 </span>
               </p>
               <p className="reactive-footer__sub">
-                Independent creative agency based in Pune, Maharashtra — crafting video edits, 2D motion graphics, content design, and studio shoots.
+                {cms.site.description}
               </p>
             </div>
 
             <a
-              href="mailto:sparkagency.in@gmail.com"
+              href={`mailto:${cms.site.email}`}
               className="mono-label"
               style={{ color: 'var(--ht-ink)', fontSize: '12px', textDecoration: 'underline' }}
             >
-              sparkagency.in@gmail.com
+              {cms.site.email}
             </a>
           </div>
 
           {/* Middle Column — Uploaded 3D Social Icons */}
           <div className="reactive-footer__col">
             <div>
-              <div className="reactive-footer__block-label">Join &amp; Follow SPAARK</div>
+              <div className="reactive-footer__block-label">Join &amp; Follow {cms.site.brandName}</div>
               <div className="reactive-footer__socials">
-                {SOCIAL_CHANNELS.map((social) =>
+                {socialChannels.map((social) =>
                   social.url ? (
                     <a
                       key={social.id}
@@ -470,10 +477,10 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({
                         src={social.icon}
                         alt={
                           social.id === 'discord'
-                            ? mediaAlts?.discordIconAlt ?? ''
+                            ? alts.discordIconAlt
                             : social.id === 'instagram'
-                              ? mediaAlts?.instagramIconAlt ?? ''
-                              : mediaAlts?.linkedinIconAlt ?? ''
+                              ? alts.instagramIconAlt
+                              : alts.linkedinIconAlt
                         }
                         loading="lazy"
                         decoding="async"
@@ -495,10 +502,10 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({
                         src={social.icon}
                         alt={
                           social.id === 'discord'
-                            ? mediaAlts?.discordIconAlt ?? ''
+                            ? alts.discordIconAlt
                             : social.id === 'instagram'
-                              ? mediaAlts?.instagramIconAlt ?? ''
-                              : mediaAlts?.linkedinIconAlt ?? ''
+                              ? alts.instagramIconAlt
+                              : alts.linkedinIconAlt
                         }
                         loading="lazy"
                         decoding="async"
@@ -510,7 +517,7 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({
                 )}
 
                 <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSfqxh9ruuLcfazd7EEQU3vzxmif_waJOnVev25BStW3f2H9Kw/viewform"
+                  href={joinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="social-3d-btn social-3d-btn--join"
@@ -521,16 +528,17 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({
                   <span className="social-3d-btn__badge" aria-hidden="true">
                     <BriefcaseBusiness size={16} />
                   </span>
-                  <span>Join SPAARK</span>
+                  <span>Join {cms.site.brandName}</span>
                 </a>
               </div>
               <div className="social-3d-note" aria-live="polite">
-                {activeSocialHint || '@spaark.agcy · discord.gg/bXrQeCGx4'}
+                {activeSocialHint || `${cms.site.instagramHandle} · ${cms.site.discordUrl.replace(/^https?:\/\//i, '')}`}
               </div>
             </div>
 
             <p className="reactive-footer__legal">
-              Pune, Maharashtra · India — Video editing, motion design, content strategy, and creative shoots.
+              {cms.site.footerNote ||
+                `${cms.site.city}, ${cms.site.region} · ${cms.site.country} — Video editing, motion design, content strategy, and creative shoots.`}
             </p>
           </div>
 
@@ -566,13 +574,15 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({
                   fontWeight: 700,
                 }}
               >
-                <a
-                  href="/services/video-editing"
-                  onClick={(e) => handleSubpageLink(e, '/services/video-editing')}
-                  style={{ textDecoration: 'underline' }}
-                >
-                  Services
-                </a>
+                {firstPublishedService && (
+                  <a
+                    href={firstPublishedService.path}
+                    onClick={(e) => handleSubpageLink(e, firstPublishedService.path)}
+                    style={{ textDecoration: 'underline' }}
+                  >
+                    Services
+                  </a>
+                )}
                 <a
                   href="/blog"
                   onClick={(e) => handleSubpageLink(e, '/blog')}
@@ -591,7 +601,7 @@ export const ReactiveFooter: React.FC<ReactiveFooterProps> = ({
             </div>
 
             <p className="reactive-footer__legal">
-              © {COPYRIGHT_YEAR} SPAARK Studio. Independent Creative &amp; Motion Agency.
+              © {COPYRIGHT_YEAR} {cms.site.brandName} Studio. {cms.site.tagline}.
             </p>
           </div>
         </div>
