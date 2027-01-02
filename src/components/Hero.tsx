@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from 'react';
-import { ArrowUpRight, Camera, Layers, Video } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUpRight, Film, Volume2, VolumeX } from 'lucide-react';
 import { MagneticButton } from './motion/MagneticButton';
 import { ensureGsapPlugins, prefersReducedMotion } from './motion/gsapSetup';
 import { SpaarkScallopBadge, WavyRibbonBanner } from './HuggoElements';
+import { PORTFOLIO_PROJECTS } from '../data/projects';
 import './Hero.css';
 
 interface HeroProps {
@@ -14,11 +15,18 @@ const LINE_VIDEO = 'VIDEO';
 const LINE_CREATIVE = 'CREATIVE';
 const LINE_MOTION = '& MOTION';
 
-const HERO_SERVICE_PILLS = [
-  { label: 'Video Editing', Icon: Video },
-  { label: 'Motion Graphics', Icon: Layers },
-  { label: 'Shoot & Production', Icon: Camera },
-];
+function formatIsoDuration(iso: string): string {
+  const m = iso.match(/PT(?:(\d+)M)?(?:(\d+)S)?/);
+  if (!m) return '0:30';
+  const mins = Number(m[1] || 0);
+  const secs = Number(m[2] || 0);
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
+}
+
+function shortClientLabel(clientType: string, fallbackTitle: string): string {
+  const head = clientType.split(/[—–-]/)[0]?.trim();
+  return head && head.length <= 18 ? head : fallbackTitle;
+}
 
 function renderAnimatedChars(text: string) {
   return Array.from(text).map((ch, idx) =>
@@ -32,10 +40,87 @@ function renderAnimatedChars(text: string) {
   );
 }
 
-export const Hero: React.FC<HeroProps> = ({ onExploreWork, onExploreServices }) => {
+export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
   const heroRef = useRef<HTMLElement>(null);
   const preRef = useRef<HTMLDivElement>(null);
   const doodlesRef = useRef<HTMLDivElement>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+
+  const heroReels = useMemo(
+    () => PORTFOLIO_PROJECTS.filter((project) => project.orientation === 'vertical').slice(0, 3),
+    []
+  );
+
+  const [activeReel, setActiveReel] = useState(0);
+  const [soundOn, setSoundOn] = useState(false);
+
+  // Sync active reel playback & mute state
+  useEffect(() => {
+    videoRefs.current.forEach((vid, idx) => {
+      if (!vid) return;
+      if (idx === activeReel) {
+        vid.muted = !soundOn;
+        if (vid.readyState >= 1) {
+          vid.play().catch(() => {
+            if (!vid.muted) {
+              vid.muted = true;
+              setSoundOn(false);
+              vid.play().catch(() => {});
+            }
+          });
+        } else {
+          vid.play().catch(() => {});
+        }
+      } else {
+        vid.pause();
+        vid.muted = true;
+        if (vid.readyState >= 1 && vid.currentTime === 0) {
+          vid.currentTime = 0.2;
+        }
+      }
+    });
+  }, [activeReel, soundOn]);
+
+  // Automatically mute Hero reel audio when scrolled out of the Hero section
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            setSoundOn(false);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    obs.observe(hero);
+    return () => obs.disconnect();
+  }, []);
+
+  const handleToggleSound = () => {
+    const activeVideo = videoRefs.current[activeReel];
+    if (!activeVideo) {
+      setSoundOn((prev) => !prev);
+      return;
+    }
+
+    if (soundOn) {
+      activeVideo.muted = true;
+      setSoundOn(false);
+      return;
+    }
+
+    activeVideo.muted = false;
+    activeVideo
+      .play()
+      .then(() => setSoundOn(true))
+      .catch(() => {
+        activeVideo.muted = true;
+        setSoundOn(false);
+      });
+  };
 
   // Preloader curtains + two-column staggered reveal + SVG orbit draw + pointer drag-to-tape
   useEffect(() => {
@@ -62,7 +147,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onExploreServices }) 
         });
         gsap.set('.hero__star', { opacity: 0, scale: 0.4, rotation: -35 });
         gsap.set('.hero__divider', { scaleY: 0, transformOrigin: '50% 50%' });
-        gsap.set(['.hero__lead', '.hero__pill', '.hero__actions', '.hero__sticker-note', '.hero__cue'], {
+        gsap.set(['.hero__reel-stack', '.hero__actions', '.hero__sticker-note', '.hero__cue'], {
           opacity: 0,
           y: 16,
         });
@@ -155,16 +240,16 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onExploreServices }) 
           )
           .to('.hero__divider', { scaleY: 1, duration: 0.6, ease: 'power3.out' }, t0 + 0.45);
 
-        // 4. Right column description, staggered service pills, CTA & corner accents
-        tl.to('.hero__lead', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, t0 + 0.5)
+        // 4. Left compact CTA + Right 3-reel fanned showcase + corner accents
+        tl.to('.hero__actions', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, t0 + 0.54)
           .to(
-            '.hero__pill',
-            { opacity: 1, y: 0, duration: 0.42, stagger: 0.08, ease: 'back.out(1.4)' },
-            t0 + 0.64
+            '.hero__reel-stack',
+            { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out' },
+            t0 + 0.6
           )
           .to(
-            ['.hero__actions', '.hero__sticker-note', '.hero__cue'],
-            { opacity: 1, y: 0, duration: 0.52, stagger: 0.07, ease: 'power2.out' },
+            ['.hero__sticker-note', '.hero__cue'],
+            { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out' },
             t0 + 0.78
           );
 
@@ -267,21 +352,6 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onExploreServices }) 
       cleanups.forEach((fn) => fn());
     };
   }, []);
-
-  const handleServicePillClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    if (onExploreServices) {
-      onExploreServices();
-      return;
-    }
-    const target = document.getElementById('services');
-    if (target) {
-      window.scrollTo({
-        top: Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY + 2)),
-        behavior: 'smooth',
-      });
-    }
-  };
 
   return (
     <>
@@ -423,42 +493,6 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onExploreServices }) 
                 </span>
               </h1>
             </div>
-          </div>
-
-          {/* Subtle Vertical Divider */}
-          <div className="hero__divider" aria-hidden="true" />
-
-          {/* RIGHT COLUMN (45%): Studio Positioning, Service Pills & Primary CTA */}
-          <div className="hero__right">
-            <svg
-              className="hero__sparks hero__sparks--right"
-              viewBox="0 0 64 58"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path d="M10 34 L20 14" stroke="#0d4f20" strokeWidth="4.5" strokeLinecap="round" />
-              <path d="M26 30 L42 14" stroke="#0d4f20" strokeWidth="4.5" strokeLinecap="round" />
-              <path d="M36 42 L54 34" stroke="#0d4f20" strokeWidth="4.5" strokeLinecap="round" />
-            </svg>
-
-            <p className="hero__lead">
-              We turn ideas into visual experiences through thoughtful editing, bold motion, and stories people love watching.
-            </p>
-
-            <div className="hero__pills" aria-label="Core studio capabilities">
-              {HERO_SERVICE_PILLS.map(({ label, Icon }) => (
-                <a
-                  key={label}
-                  href="#services"
-                  className="hero__pill"
-                  data-cursor="VIEW"
-                  onClick={handleServicePillClick}
-                >
-                  <Icon size={15} strokeWidth={2.25} aria-hidden="true" />
-                  <span>{label}</span>
-                </a>
-              ))}
-            </div>
 
             <div className="hero__actions">
               <MagneticButton
@@ -471,9 +505,118 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onExploreServices }) 
                 }}
               >
                 <span>Explore Our Work</span>
-                <ArrowUpRight size={19} strokeWidth={2.5} className="hero__cta-arrow" aria-hidden="true" />
+                <ArrowUpRight size={15} strokeWidth={2.5} className="hero__cta-arrow" aria-hidden="true" />
               </MagneticButton>
             </div>
+          </div>
+
+          {/* Subtle Vertical Divider */}
+          <div className="hero__divider" aria-hidden="true" />
+
+          {/* RIGHT COLUMN (42%): 3-Reel Fanned Video Showcase */}
+          <div className="hero__right">
+            <svg
+              className="hero__sparks hero__sparks--right"
+              viewBox="0 0 64 58"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M10 34 L20 14" stroke="#0d4f20" strokeWidth="4.5" strokeLinecap="round" />
+              <path d="M26 30 L42 14" stroke="#0d4f20" strokeWidth="4.5" strokeLinecap="round" />
+              <path d="M36 42 L54 34" stroke="#0d4f20" strokeWidth="4.5" strokeLinecap="round" />
+            </svg>
+
+            {heroReels.length > 0 && (
+              <div className="hero__reel-stack" aria-label="Featured Studio Reels">
+                <div className="hero__reel-fan">
+                  {heroReels.map((reel, idx) => {
+                    const count = heroReels.length;
+                    const rel = (idx - activeReel + count) % count;
+                    const posClass =
+                      rel === 0 ? 'is-center' : rel === 1 ? 'is-right' : 'is-left';
+                    const isCenter = rel === 0;
+                    const brandLabel = shortClientLabel(reel.clientType, reel.title);
+                    const durationText = formatIsoDuration(reel.durationIso);
+
+                    return (
+                      <button
+                        key={reel.id}
+                        type="button"
+                        className={`hero__reel-card ${posClass}`}
+                        data-cursor={isCenter ? (soundOn ? 'MUTE' : 'SOUND') : 'FOCUS'}
+                        aria-label={
+                          isCenter
+                            ? `${reel.title} playing. Click to ${soundOn ? 'mute' : 'unmute'} audio`
+                            : `Focus ${reel.title}`
+                        }
+                        aria-pressed={isCenter}
+                        onClick={() => (isCenter ? handleToggleSound() : setActiveReel(idx))}
+                      >
+                        <video
+                          ref={(el) => {
+                            videoRefs.current[idx] = el;
+                          }}
+                          className="hero__reel-video"
+                          src={reel.videoSrc}
+                          loop
+                          muted={!isCenter || !soundOn}
+                          playsInline
+                          preload={isCenter ? 'auto' : 'metadata'}
+                        />
+                        <div className="hero__reel-scrim" aria-hidden="true" />
+                        <div className="hero__reel-top" aria-hidden="true">
+                          <div className="hero__reel-top-row">
+                            <span className="hero__reel-brand">{brandLabel}</span>
+                            <span className="hero__reel-time">{durationText}</span>
+                          </div>
+                          <span className="hero__reel-cat">
+                            <Film size={10} strokeWidth={2.4} />
+                            <span>{reel.category}</span>
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="hero__reel-bar">
+                  <div className="hero__reel-dots" role="tablist" aria-label="Select featured reel">
+                    {heroReels.map((reel, idx) => (
+                      <button
+                        key={reel.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === activeReel}
+                        aria-label={`Play ${reel.title}`}
+                        className={`hero__reel-dot${idx === activeReel ? ' is-active' : ''}`}
+                        onClick={() => setActiveReel(idx)}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="hero__reel-status">
+                    <span className="hero__reel-now">NOW PLAYING</span>
+                    <strong className="hero__reel-name">
+                      {heroReels[activeReel]?.title ?? ''}
+                    </strong>
+                  </div>
+
+                  <button
+                    type="button"
+                    className={`hero__sound-btn${soundOn ? ' is-unmuted' : ''}`}
+                    onClick={handleToggleSound}
+                    aria-pressed={soundOn}
+                  >
+                    {soundOn ? (
+                      <Volume2 size={14} strokeWidth={2.3} aria-hidden="true" />
+                    ) : (
+                      <VolumeX size={14} strokeWidth={2.3} aria-hidden="true" />
+                    )}
+                    <span>{soundOn ? 'Sound on' : 'Play with sound'}</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
